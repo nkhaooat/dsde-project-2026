@@ -1,0 +1,49 @@
+{
+  "cameras_on_disk": 100,
+  "frames_total": 61319,
+  "bad_names": 0,
+  "cams_not_in_csv": [],
+  "count_mismatch": {},
+  "corrupt": 0,
+  "corrupt_sample": [],
+  "tiny": 504,
+  "tiny_sample": [
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1028/1028_\u0e41\u0e22\u0e01\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e41\u0e14\u0e07_\u0e41\u0e22\u0e01\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e41\u0e14\u0e07_20260830_084053.jpg",
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1028/1028_\u0e41\u0e22\u0e01\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e41\u0e14\u0e07_\u0e41\u0e22\u0e01\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e41\u0e14\u0e07_20260826_074053.jpg",
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1028/1028_\u0e41\u0e22\u0e01\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e41\u0e14\u0e07_\u0e41\u0e22\u0e01\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e41\u0e14\u0e07_20260828_075553.jpg",
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1039/1039_\u0e43\u0e01\u0e25\u0e49\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e19\u0e23\u0e34\u0e28\u0e14\u0e33\u0e23\u0e31\u0e2a-\u0e04\u0e25\u0e2d\u0e07\u0e21\u0e2b\u0e32\u0e19_\u0e23\u0e16\u0e21\u0e38\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e44\u0e1b\u0e41\u0e22\u0e01\u0e2b\u0e25\u0e32\u0e19\u0e2b\u0e25\u0e27\u0e07_20260829_075507.jpg",
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1039/1039_\u0e43\u0e01\u0e25\u0e49\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e19\u0e23\u0e34\u0e28\u0e14\u0e33\u0e23\u0e31\u0e2a-\u0e04\u0e25\u0e2d\u0e07\u0e21\u0e2b\u0e32\u0e19_\u0e23\u0e16\u0e21\u0e38\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e44\u0e1b\u0e41\u0e22\u0e01\u0e2b\u0e25\u0e32\u0e19\u0e2b\u0e25\u0e27\u0e07_20260830_084008.jpg",
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1039/1039_\u0e43\u0e01\u0e25\u0e49\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e19\u0e23\u0e34\u0e28\u0e14\u0e33\u0e23\u0e31\u0e2a-\u0e04\u0e25\u0e2d\u0e07\u0e21\u0e2b\u0e32\u0e19_\u0e23\u0e16\u0e21\u0e38\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e44\u0e1b\u0e41\u0e22\u0e01\u0e2b\u0e25\u0e32\u0e19\u0e2b\u0e25\u0e27\u0e07_20260831_072507.jpg",
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1039/1039_\u0e43\u0e01\u0e25\u0e49\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e19\u0e23\u0e34\u0e28\u0e14\u0e33\u0e23\u0e31\u0e2a-\u0e04\u0e25\u0e2d\u0e07\u0e21\u0e2b\u0e32\u0e19_\u0e23\u0e16\u0e21\u0e38\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e44\u0e1b\u0e41\u0e22\u0e01\u0e2b\u0e25\u0e32\u0e19\u0e2b\u0e25\u0e27\u0e07_20260826_074007.jpg",
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1039/1039_\u0e43\u0e01\u0e25\u0e49\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e19\u0e23\u0e34\u0e28\u0e14\u0e33\u0e23\u0e31\u0e2a-\u0e04\u0e25\u0e2d\u0e07\u0e21\u0e2b\u0e32\u0e19_\u0e23\u0e16\u0e21\u0e38\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e44\u0e1b\u0e41\u0e22\u0e01\u0e2b\u0e25\u0e32\u0e19\u0e2b\u0e25\u0e27\u0e07_20260827_073008.jpg",
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1039/1039_\u0e43\u0e01\u0e25\u0e49\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e19\u0e23\u0e34\u0e28\u0e14\u0e33\u0e23\u0e31\u0e2a-\u0e04\u0e25\u0e2d\u0e07\u0e21\u0e2b\u0e32\u0e19_\u0e23\u0e16\u0e21\u0e38\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e44\u0e1b\u0e41\u0e22\u0e01\u0e2b\u0e25\u0e32\u0e19\u0e2b\u0e25\u0e27\u0e07_20260828_075507.jpg",
+    "/home/user01/Project/dsde-project-2026/data/raw/cctv_images/1039/1039_\u0e43\u0e01\u0e25\u0e49\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e19\u0e23\u0e34\u0e28\u0e14\u0e33\u0e23\u0e31\u0e2a-\u0e04\u0e25\u0e2d\u0e07\u0e21\u0e2b\u0e32\u0e19_\u0e23\u0e16\u0e21\u0e38\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e44\u0e1b\u0e41\u0e22\u0e01\u0e2b\u0e25\u0e32\u0e19\u0e2b\u0e25\u0e27\u0e07_20260826_075007.jpg"
+  ],
+  "blank_like": 0,
+  "blank_sample": [],
+  "distinct_dims": {
+    "352x288": 60174,
+    "348x261": 608,
+    "246x205": 33
+  },
+  "focus_cameras": [
+    "1063",
+    "125",
+    "127",
+    "136",
+    "177",
+    "188",
+    "233",
+    "251",
+    "500",
+    "546",
+    "576",
+    "619",
+    "68",
+    "938",
+    "939"
+  ],
+  "manifest_rows": 26832,
+  "seed": 20261115,
+  "tiny_note": "verified pure-white blank feeds (luminance 255 flat) = dead-camera frames, 0.8% of corpus; excluded from manifest"
+}

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/frames/
+data/eval_frames/
+data/eval_contact_sheets/
+data/dash_shots/
+data/manifest.csv
+data/eval_package.zip
+*.pt
+runs/
+external/popnix/
+external/traffy_flood_*.jsonl

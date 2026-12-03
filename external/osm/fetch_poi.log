@@ -1,0 +1,6 @@
+poi_school: present, skip
+poi_hospital: OK from https://maps.mail.ru/osm/tools/overpass/api/interpreter (120308 bytes)
+poi_transit: OK from https://maps.mail.ru/osm/tools/overpass/api/interpreter (71780 bytes)
+poi_market: OK from https://overpass.private.coffee/api/interpreter (22840 bytes)
+poi_shop: OK from https://overpass.private.coffee/api/interpreter (343097 bytes)
+poi_traffic: OK from https://overpass.private.coffee/api/interpreter (67524 bytes)
