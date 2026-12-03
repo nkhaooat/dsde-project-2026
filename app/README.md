@@ -40,7 +40,16 @@ External-context CSVs (`dash_longdo_*.csv`, `dash_calendar_week.csv`,
 - Streamlit AppTest resolves `from_file` relative paths against the TEST file — pass
   `os.path.abspath(...)`.
 - `use_container_width` is deprecated in Streamlit ≥1.5x; use `width="stretch"`.
-- The browser tool refuses localhost URLs; use Playwright in the project venv for
-  screenshots, or AppTest for headless logic checks.
+- The browser tool refuses localhost URLs; use Playwright (hermes-runtime python3, NOT
+  .venv — see below) for screenshots, or AppTest for headless logic checks.
 - Full-page screenshots of Streamlit pages clip because sections render lazily on
-  scroll; screenshot the specific element (e.g. the `<img>`) instead.
+  scroll; screenshot the specific element (e.g. the `<img>`) instead. Scroll the target
+  heading into view first (`scroll_into_view_if_needed`) and take a viewport shot.
+- `st.caption` has no stable `div.stCaption` CSS class (emotion-hashed) — locate captions
+  by text: `pg.get_by_text("...").wait_for()`. Sidebar radio labels ALSO match page-area
+  headings → `get_by_text` strict-mode violation; scope with
+  `pg.get_by_test_id("stRadioGroup").get_by_text(...)`.
+- Playwright is NOT in `.venv` — use the hermes-runtime `python3` for screenshot scripts.
+- Streamlit for screenshots can't start via system `systemd-run` (auth prompt); use
+  `systemd-run --user --unit=... streamlit run ... --server.headless true`
+  (needs `export XDG_RUNTIME_DIR=/run/user/$(id -u)`), stop the unit afterwards.
