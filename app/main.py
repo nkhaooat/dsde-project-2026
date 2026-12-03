@@ -10,8 +10,8 @@ import streamlit as st
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _data import (CLUSTER_COLORS, CLUSTER_NAMES, CLUSTER_ORDER, DATA, ROOT,  # noqa: E402
-                   frame_caption, load_cameras, load_dash_csv, load_facts,
-                   load_hourly, load_profile, profile_z)
+                   frame_caption, load_calendar, load_cameras, load_dash_csv,
+                   load_external_stats, load_facts, load_hourly, load_profile, profile_z)
 
 st.set_page_config(page_title="Bangkok Traffic Intelligence", page_icon="🚦",
                    layout="wide", initial_sidebar_state="expanded")
@@ -64,6 +64,20 @@ if page == "Traffic Explorer":
                               format_func=lambda k: CLUSTER_NAMES[k])
 
     snap = hourly[(hourly.date == date) & (hourly.hour == hour)]
+    cal = load_calendar()
+    crow = cal[cal.date_thai == date]
+    if len(crow):
+        crow = crow.iloc[0]
+        evs = str(crow.get("verified_scheduled_events", "") or "").strip()
+        hol = str(crow.get("holiday_status", "") or "NONE_LISTED_IN_CHECKED_CALENDARS")
+        bits = []
+        if hol and hol != "NONE_LISTED_IN_CHECKED_CALENDARS":
+            bits.append(f"🏛 {hol.replace('_', ' ').title()}")
+        if evs and evs != "NONE_VERIFIED_NOT_PROOF_OF_ABSENCE":
+            bits.append(f"📅 {evs}")
+        bits.append("School: Patana in term · Shrewsbury: "
+                    + str(crow.get("shrewsbury_status", "")).replace("_", " ").lower())
+        st.caption(" · ".join(bits))
     m = cams.join(snap.set_index("camera_id")[["mean_vpf", "congestion", "n_total", "n_frames"]],
                   how="left")
     m = m[m.cluster.isin(show)]
@@ -198,6 +212,32 @@ elif page == "Pattern Discovery":
                "clustering finds the same 3 archetypes but assigns ~ARI 0.24 differently — "
                "reported as a sensitivity note, not hidden.")
 
+    st.markdown("#### External validation — Longdo citywide congestion index")
+    ext = load_external_stats()
+    hd = load_dash_csv("dash_longdo_hourly.csv")
+    fig = go.Figure()
+    hd["dt"] = pd.to_datetime(hd.date) + pd.to_timedelta(hd.hour, unit="h")
+    fig.add_scatter(x=hd.dt, y=hd.yolo_congestion, name="YOLO congestion (cameras this hour)",
+                    line=dict(color="#2E86AB", width=2))
+    fig.add_scatter(x=hd.dt, y=hd.longdo_index, name="Longdo index (citywide, 5-min→hourly)",
+                    yaxis="y2", line=dict(color="#F18F01", width=2, dash="dot"))
+    fig.update_layout(height=320, margin=dict(l=0, r=0, t=10, b=0),
+                      yaxis=dict(title="congestion score"),
+                      yaxis2=dict(title="Longdo index", overlaying="y", side="right"),
+                      legend=dict(orientation="h", y=1.12))
+    st.plotly_chart(fig, width="stretch")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Hourly Pearson r (n=112)", f"{ext['city_hour_correlation']['pearson']:.3f}")
+    c2.metric("r, hours with ≥90 cameras (n=103)",
+              f"{ext['coverage_ge90_correlation']['pearson']:.3f}")
+    c3.metric("r after date+hour demeaning",
+              f"{ext['two_way_demeaned_correlation']['pearson']:.3f}")
+    st.caption("Longdo congestion index (2,016/2,016 five-minute readings, full week) is a "
+               "free citywide signal independent of our pipeline. Strong shared date/hour "
+               "rhythm; the demeaned residual (which isolates day-of within-hour deviations) "
+               "is weak — a plausibility check, not a speed calibration. Longdo measures "
+               "probe-vehicle speeds citywide; cameras see 100 fixed points.")
+
     st.markdown("#### Camera table")
     st.dataframe(cams.reset_index(drop=True)[["camera_id", "name", "cluster_name",
                                               "profile_peak_hour", "miss_share", "latitude",
@@ -271,8 +311,33 @@ else:
                    "Cause undetermined; 29 Aug was the wettest day but had normal capture.")
 
     st.markdown("### Detector validation")
-    st.info("100-frame hand-labeled eval set is being labeled (Nov 18–19). "
-            "Per-class precision/recall and count error, wet vs dry, land here when complete.")
+    st.info("100-frame blind eval set distributed for hand-labeling "
+            "(data/eval_package.zip, model counts confined to eval_key.csv). "
+            "Per-class precision/recall and count error, wet vs dry, land here when "
+            "the labeled sheets come back.")
+
+    st.markdown("### Flood & citizen-report context (external)")
+    t1, t2 = st.columns([1.4, 1])
+    with t1:
+        td = load_dash_csv("dash_traffy_daily.csv")
+        fig = go.Figure(go.Bar(x=td.date_thai.str[5:], y=td.unique_report_timestamp_tickets,
+                               marker_color="#2E86AB"))
+        fig.update_layout(height=260, yaxis_title="flood complaints (unique tickets)",
+                          xaxis_title="date (2026)", margin=dict(l=0, r=0, t=10, b=0))
+        st.plotly_chart(fig, width="stretch")
+        st.caption("Traffy Fondue flood complaints, deduped by ticket_id "
+                   "(18,651 obs → 11,004 tickets audited; repeat records were identical — "
+                   "timestamp is report time, windows return current state, not history). "
+                   "Aug 25 is left-censored before 07:00 Thai.")
+    with t2:
+        ext = load_external_stats()
+        st.metric("Cameras with flood-history candidate match",
+                  "39/100 → 67/100 incl. 28 OSM-road discoveries")
+        st.metric("Review sheet status", "98 REVIEW · 2 REJECT (awaiting manual accept)")
+        st.caption("Review sheet: gap-hunt flood_review_sheet.csv. Only 2 street-flood "
+                   "episodes citywide in the CCTV week (Aug 25–31) vs Sep 2026 peak of 161 — "
+                   "flood analysis is vulnerability-based, not event-based.")
+
     st.markdown("### Data engineering (what the pipeline caught)")
     st.dataframe(pd.DataFrame([
         ["Timestamp serialization", "24% of frames corrupted before fix",

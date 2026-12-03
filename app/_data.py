@@ -71,6 +71,19 @@ def load_dash_csv(name: str) -> pd.DataFrame:
     return pd.read_csv(os.path.join(DATA, name))
 
 
+@st.cache_data(show_spinner=False)
+def load_calendar() -> pd.DataFrame:
+    cal = pd.read_csv(os.path.join(DATA, "dash_calendar_week.csv"), encoding="utf-8-sig")
+    cal = cal.rename(columns={c: c.strip() for c in cal.columns})
+    return cal
+
+
+def load_external_stats() -> dict:
+    import json
+    with open(os.path.join(DATA, "dash_external_stats.json")) as fh:
+        return json.load(fh)
+
+
 def frame_caption(f: pd.Series) -> str:
     return (f"{f.ts:%a %d %b %H:%M} · {f.n_total} veh "
             f"(car {f.n_car}/bus {f.n_bus}/truck {f.n_truck}/mc {f.n_motorcycle}) · "

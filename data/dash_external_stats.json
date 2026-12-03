@@ -1,0 +1,43 @@
+{
+ "longdo_coverage": {
+  "readings": 2016,
+  "expected": 2016,
+  "window": "2026-08-25..31",
+  "source": "longdo.com congestion index (citywide, 5-min)"
+ },
+ "city_hour_correlation": {
+  "n": 112,
+  "pearson": 0.653472967453425,
+  "spearman": 0.6325520805887385
+ },
+ "coverage_ge90_correlation": {
+  "n": 103,
+  "pearson": 0.7108874567522694,
+  "spearman": 0.600697962456698
+ },
+ "flood_review": {
+  "decisions": {
+   "REVIEW": 98,
+   "REJECT": 2
+  },
+  "unmatched_exact_osm_road_discoveries": 28
+ },
+ "traffy_semantics": {
+  "observations": 18651,
+  "unique_tickets": 11004,
+  "repeat_records": 7647,
+  "state_variants_on_repeats": 0,
+  "conclusion": "timestamp = report time (official def); windows return current state, not history"
+ },
+ "generated": "2026-12-03 by dsde-gap-hunt codex run (verified)",
+ "two_way_demeaned_correlation": {
+  "n": 112,
+  "pearson": 0.23724883433463795,
+  "spearman": 0.3912828069311961
+ },
+ "daily_06_22_correlation": {
+  "n": 7,
+  "pearson": 0.8990962892231912,
+  "spearman": 0.8571428571428572
+ }
+}
