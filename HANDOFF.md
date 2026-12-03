@@ -1,0 +1,118 @@
+# HANDOFF — GPU inference step (DONE 2026-11-15)
+
+Project: ~/Project/dsde-project-2026 (DSDE Bangkok CCTV — PLAN.md rev. 4+)
+Updated: 2026-11-15 ~22:52. **The GPU step is finished; both V100s are free again.**
+The previous (pre-run) version of this file is archived as `HANDOFF.pre-inference.md`.
+
+## Headline: the handed-over `infer.py` could not have produced a valid fact table
+
+Four defects, all fixed and verified against ground truth before the GPU run.
+Original preserved as `scripts/infer.py.orig-20261115T224002`.
+
+1. **Crash on the first frame.** `for _, row, o in zip(chunk.iterrows(), outs)` —
+   `iterrows()` yields a 2-tuple, so this raises `ValueError: not enough values to
+   unpack`. Fixed to `for (_, row), o in zip(...)`.
+2. **Leading-zero time corruption — 6,472 frames (24%).** `time` is an int in the CSV, so
+   07:00:57 was stored as `70057`; `t[:2]` then read hour `"70"` and `timestamp` became
+   `T70:00:57`. Every pre-10:00 frame had a malformed timestamp and silently failed the
+   weather join. Fixed via `zfill(6)`; cross-checked against filename (26,832/26,832 agree).
+3. **Weather joined to the wrong hour — off-by-one on every row.** `rain_for()` computed
+   the correct `hh+1` label, then never used it, looking up `hh:00` instead. PLAN.md §3
+   ("Frame 16:10 → interval 16:00–17:00, labeled 17:00") and the function's own docstring
+   both require `hh+1`. Convention confirmed empirically against Open-Meteo `minutely_15`
+   (hourly label 14:00 = sum of 13:15–13:45 slots). Also fixed the 23:00 wrap, which had
+   produced hour `24:00` and a null join.
+4. Length-mismatch `IndexError` when ultralytics returned fewer results than images — now
+   routes into the per-image fallback instead.
+
+**Missing dependency:** `.venv` had no pyarrow, so `to_parquet` failed outright (the
+handoff's "venv ready" was wrong). Installed pyarrow 26.0.1 with
+`uv pip install --python .venv/bin/python pyarrow` — this is a uv venv, there is no `pip` binary.
+
+Added along the way: `--shard k/n`, `--limit`, `--run-id`, `--batch`; `scripts/enrich_fact.py`;
+`scripts/build_eval_set.py`.
+
+## Model decision: yolo11m @ imgsz 640
+
+Smoke on 200 frames, both models:
+
+| model | zero-det frames | motorcycle/frame | mean conf |
+|---|---|---|---|
+| yolo11n | 17.0% | 0.26 | 0.469 |
+| yolo11m | 11.0% | 0.635 | 0.549 |
+
+yolo11m finds 2.4x the motorcycles at higher confidence. **imgsz stays 640**: source frames
+are only 352x288, so 640 already upsamples 1.8x past native, and a 960 test found *fewer*
+motorcycles (72 vs 87 on 150 frames) at half the speed.
+
+## Results — verified
+
+`data/fact_yolo11m.parquet` — **26,832 rows, 26 columns**, 0 errors, 0 duplicate
+image_path, 0 nulls in vpf_union / rain_mm / n_total / congestion_score /
+weather_interval_end / rain_lag1h.
+
+- 100 cameras, 7 days (20260825–31), hours 06–21. 9,116 focus_full + 17,716 non_focus_2perh.
+- Detections: car 126,581 / truck 23,647 / motorcycle 17,468 / bus 7,435.
+- `n_total > 0` on 88.5% of frames (3,084 empty).
+- `vpf_union <= vpf_sum` on all rows, 0 violations; range 0.0–0.868.
+- `rain_mm` non-null for **all** rows — the "21:00 may be null" caveat did not materialise.
+- Runtime 109 s/shard at ~120–127 img/s/card, batch 32. Source shards kept:
+  `data/fact_yolo11m_0-2.parquet`, `data/fact_yolo11m_1-2.parquet`.
+- `data/sanity_plots.png` — 6 panels; `data/rain_by_camera.csv` — per-camera rain diagnostics.
+
+## Findings that change the analysis plan
+
+**1. Rain shows no aggregate effect.** The old handoff's "rain contrast pre-verified" claim
+does not survive contact with the data. Focus cams, daylight 10–16: vpf_wet vs vpf_dry
+differs only −4.8%..+8.6% across the 5 mixed cells; per-camera Spearman(vpf_union, rain_mm)
+mean **rho = +0.011** (9 pos / 6 neg); dose-response flat (median vpf 0.053→0.057 from 0 to
+2–4 mm).
+Partly **confounded by design**: 27/28/29 Aug have *zero* dry daylight frames and 30 Aug is
+Sunday. Within-day comparisons flip sign by date (+40% Tue, −26% Wed, −3% Sun, +122% Mon on
+just 36 dry frames). Do not report a rain effect without a within-day, camera-fixed-effect
+treatment — and expect weak/null. Flag the day confound in the deck.
+
+**2. Diurnal peak is 17:00, with no distinct morning rush.** Verified real, not a timezone
+bug: `timestamp` matches filename HHMMSS on all rows and per-camera peak hours spread across
+7/11/14/16/17/18/19. Normalised per-camera profile: 0.48 @06, ~0.69–0.74 midday, 0.87 @17,
+0.39 @20.
+
+**3. Night degradation + one persistently bad camera.** Zero-det rate 9.2% day vs 19.9%
+night; mean conf 0.556 vs 0.533; mean n_total 8.0 @17:00 → 3.4 @20:00. Do not read the
+19:00–21:00 fall as pure demand — it is partly illumination/detector loss.
+Camera **939** is 76–93% empty even at 08:00 and 14:00 (useless view, not low light); also
+watch 206, 170, 127. Vision check confirmed 939 and 127 show clearly visible cars that scored
+zero at night (genuine misses), while cam 170 midday was genuinely empty road.
+Motorcycles visibly under-counted in dense right-edge clusters (vision A/B on the 17:35 jam
+frame) — worth one guardrail line given the Bangkok congestion story.
+
+## Next steps (all CPU)
+1. **Hand-label `data/eval_set.csv`** — 100 rows, 25 × each stratum (dry_daylight /
+   wet_daylight / lowlight / high_density), 25 distinct cameras per stratum, all files
+   present, truth columns `n_*_true` empty and waiting. Then P/R@IoU0.5 wet-vs-dry.
+2. ROI sensitivity check (vpf includes background; §3 asks for it on focus cams).
+3. BMA Aug2026 volumes, plausibility only:
+   https://traffic.bangkok.go.th/re_intersection/intersection/2569/Aug2026.xlsx
+4. Scrapers: Overpass (road class/BTS), data.bangkok.go.th districts, bmatraffic.com live-cam (Playwright).
+5. Dashboard: Streamlit+Plotly, 4 pages per §7.
+
+## congestion_score — FROZEN (documented in PLAN.md §3)
+Per camera, over all of that camera's sampled frames:
+`(vpf_union − median_cam) / IQR_cam`, IQR = q75 − q25. Robust stats because per-frame vpf is
+right-skewed with a hard floor at 0. Cameras with IQR == 0 get `congestion_defined=False` so
+analysis excludes them instead of comparing a meaningless score (none currently trigger this).
+No time window applied, deliberately, so the diurnal signal survives — score peaks +0.56 at
+17:00, troughs −0.16 at 21:00, median-of-per-camera-medians exactly 0.0.
+
+## Gotchas
+- Run scripts from the project root (weights are in the root, not `scripts/`).
+- Concatenate shards **before** `enrich_fact.py`; enrich expects the merged file. Enrich is
+  idempotent and CPU-only, but recomputes congestion_score from whatever is in the file.
+- `--shard k/n` splits by camera_id; re-running a shard overwrites that shard's parquet.
+- Don't re-run `scripts/ingest_sample.py` unless intentionally changing sampling; it rewrites
+  manifest.csv + qa_report.json and re-includes the 176 blank rows until re-filtered.
+- Switching imgsz inside one process causes CUDA OOM from allocator fragmentation — use a
+  fresh process, or `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
+- 26 blank-frame files may still be in the manifest — harmless, they score n_total=0.
+- 27 Aug frame drop-out (74 vs ~90 frames/cam) stands as a flagged confounder.
+- Source imagery is 352x288 (a few 348x261 / 246x205) — per-image dims are in the fact table.

@@ -1,0 +1,36 @@
+== yolo11n.pt
+32/200 elapsed=1s rate=30.3 img/s
+64/200 elapsed=1s rate=55.6 img/s
+96/200 elapsed=1s rate=77.9 img/s
+128/200 elapsed=1s rate=97.4 img/s
+160/200 elapsed=1s rate=114.8 img/s
+192/200 elapsed=1s rate=130.1 img/s
+200/200 elapsed=2s rate=133.3 img/s
+wrote /home/user01/Project/dsde-project-2026/data/fact_yolo11n.parquet 200 rows; errors: 0; elapsed 2s
+       n_total    n_car  n_motorcycle  vpf_union  mean_detection_confidence
+count  200.000  200.000       200.000    200.000                    166.000
+mean     4.735    3.565         0.260      0.073                      0.469
+std      4.727    3.798         0.958      0.096                      0.106
+min      0.000    0.000         0.000      0.000                      0.257
+25%      1.000    1.000         0.000      0.004                      0.415
+50%      4.000    2.000         0.000      0.035                      0.457
+75%      7.000    5.000         0.000      0.112                      0.508
+max     23.000   21.000        11.000      0.500                      0.876
+== yolo11m.pt
+32/200 elapsed=1s rate=53.3 img/s
+64/200 elapsed=1s rate=75.8 img/s
+96/200 elapsed=1s rate=87.9 img/s
+128/200 elapsed=1s rate=95.9 img/s
+160/200 elapsed=2s rate=101.3 img/s
+192/200 elapsed=2s rate=105.3 img/s
+200/200 elapsed=2s rate=105.7 img/s
+wrote /home/user01/Project/dsde-project-2026/data/fact_yolo11m.parquet 200 rows; errors: 0; elapsed 2s
+       n_total    n_car  n_motorcycle  vpf_union  mean_detection_confidence
+count  200.000  200.000       200.000    200.000                    178.000
+mean     6.505    4.670         0.635      0.096                      0.549
+std      5.069    3.857         1.567      0.108                      0.102
+min      0.000    0.000         0.000      0.000                      0.288
+25%      3.000    1.000         0.000      0.013                      0.490
+50%      6.000    4.000         0.000      0.060                      0.545
+75%      9.250    7.000         1.000      0.146                      0.605
+max     22.000   19.000        14.000      0.501                      0.921

@@ -1,0 +1,31 @@
+# BEM MRT ridership (Blue+Orange lines) — scraped snapshot
+# Source: https://investor.bemplc.co.th/th/business-performance/ridership (fetched 2026-11-23)
+# Unit: thousand trips/day. Buddhist year = Gregorian - 543.
+# "weekday" = จำนวนผู้โดยสารเฉลี่ยต่อวันทำงาน (average per working day)
+# Note: Jan 2568 affected by 7-day free-public-transport policy (25-31 Jan 2025).
+metric,buddhist_year,month,value_ktrips_per_day
+all_days,2569,01,438.8
+all_days,2569,02,472.8
+all_days,2569,03,432.1
+all_days,2569,04,386.5
+all_days,2569,05,384.0
+all_days,2569,06,411.6
+all_days,2569,07,426.2
+all_days,2569,08,444.3
+all_days,2569,09,428.8
+all_days,2569,10,417.3
+all_days,2568,08,439.9
+all_days,2567,08,450.4
+all_days,2566,08,420.4
+all_days,2565,08,320.2
+weekday,2569,01,511.9
+weekday,2569,02,523.7
+weekday,2569,03,484.9
+weekday,2569,04,452.7
+weekday,2569,05,452.9
+weekday,2569,06,477.1
+weekday,2569,07,490.9
+weekday,2569,08,521.4
+weekday,2569,09,498.4
+weekday,2569,10,484.3
+weekday,2568,08,522.8

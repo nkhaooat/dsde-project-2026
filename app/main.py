@@ -1,0 +1,288 @@
+"""Bangkok Traffic Intelligence — Digital Twin Prototype.
+Run: .venv/bin/streamlit run app/main.py
+"""
+import os
+import sys
+
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _data import (CLUSTER_COLORS, CLUSTER_NAMES, CLUSTER_ORDER, DATA, ROOT,  # noqa: E402
+                   frame_caption, load_cameras, load_dash_csv, load_facts,
+                   load_hourly, load_profile, profile_z)
+
+st.set_page_config(page_title="Bangkok Traffic Intelligence", page_icon="🚦",
+                   layout="wide", initial_sidebar_state="expanded")
+
+st.markdown("""
+<style>
+  .block-container {padding-top: 2rem; padding-bottom: 1rem; max-width: 1500px;}
+  h1 {font-size: 1.7rem !important; margin-bottom: 0 !important;}
+  .sub {color:#666; font-size:0.85rem; margin-top:-0.4rem;}
+  div[data-testid="stMetricValue"] {font-size:1.3rem;}
+</style>""", unsafe_allow_html=True)
+
+facts = load_facts()
+cams = load_cameras()
+hourly = load_hourly()
+prof = load_profile()
+
+ALL_DATES = sorted(facts.date.unique())
+DOW_OF = dict(zip(pd.to_datetime(facts.date).dt.strftime("%Y-%m-%d"),
+                  pd.to_datetime(facts.date).dt.day_name().str[:3]))
+
+st.sidebar.title("🚦 Traffic Intelligence")
+st.sidebar.caption("Bangkok CCTV · 25–31 Aug 2026 · 100 cameras")
+page = st.sidebar.radio("Page", ["Traffic Explorer", "Pattern Discovery",
+                                 "Data Quality & Rainfall"], label_visibility="collapsed")
+st.sidebar.markdown("---")
+st.sidebar.markdown(
+    "**Digital twin prototype** — 10-min static snapshots from one fixed camera view per "
+    "location. Counts are *visible vehicles in frame*, not calibrated traffic volume. "
+    "Cluster assignment uses shape-normalized profiles (FOV removed).")
+
+# ---------------------------------------------------------------- Traffic Explorer
+if page == "Traffic Explorer":
+    st.title("Traffic Explorer")
+    st.markdown('<div class="sub">Where is the network busy, and when? '
+                'Colour = observed occupancy (vpf, this hour) · shape = traffic archetype.</div>',
+                unsafe_allow_html=True)
+
+    c1, c2, c3, c4 = st.columns([2, 1.2, 1.2, 1.5])
+    with c1:
+        date = st.select_slider("Date", options=ALL_DATES, value=ALL_DATES[0],
+                                format_func=lambda d: f"{DOW_OF.get(d, '')} {d[5:]}")
+    with c2:
+        hour = st.slider("Hour", 6, 20, 17)
+    with c3:
+        metric = st.selectbox("Colour by", ["Occupancy (vpf)", "Congestion z", "Vehicle count"])
+    with c4:
+        show = st.multiselect("Archetype", CLUSTER_ORDER,
+                              default=CLUSTER_ORDER,
+                              format_func=lambda k: CLUSTER_NAMES[k])
+
+    snap = hourly[(hourly.date == date) & (hourly.hour == hour)]
+    m = cams.join(snap.set_index("camera_id")[["mean_vpf", "congestion", "n_total", "n_frames"]],
+                  how="left")
+    m = m[m.cluster.isin(show)]
+    col = {"Occupancy (vpf)": "mean_vpf", "Congestion z": "congestion",
+           "Vehicle count": "n_total"}[metric]
+    m = m.dropna(subset=[col])
+
+    sizes = 9 + 16 * (m[col] - m[col].min()) / (m[col].max() - m[col].min() + 1e-9)
+    fig = go.Figure()
+    for k in CLUSTER_ORDER:
+        s = m[m.cluster == k]
+        if s.empty:
+            continue
+        fig.add_trace(go.Scattermap(
+            lat=s.latitude, lon=s.longitude, mode="markers",
+            marker=dict(size=sizes.loc[s.index], color=CLUSTER_COLORS[k], opacity=0.85),
+            name=f"{CLUSTER_NAMES[k]} (n={int((cams.cluster == k).sum())})",
+            text=[f"<b>{r.camera_id} · {r['name']}</b><br>{r[col]:.3f} {metric.lower()}"
+                  f"<br>{int(r.n_frames) if pd.notna(r.n_frames) else 0} frames this hour"
+                  for _, r in s.iterrows()],
+            hovertemplate="%{text}<extra></extra>"))
+    fig.update_layout(
+        map_style="carto-positron",
+        map_center=dict(lat=float(cams.latitude.mean()), lon=float(cams.longitude.mean())),
+        map_zoom=10.6, margin=dict(l=0, r=0, t=0, b=0), height=520,
+        legend=dict(orientation="h", yanchor="bottom", y=1.01, x=0))
+    st.plotly_chart(fig, width="stretch")
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Cameras reporting", f"{m[col].notna().sum()}/100")
+    k2.metric("Mean occupancy", f"{m.mean_vpf.mean():.3f}")
+    k3.metric("Mean vehicles/frame", f"{m.n_total.mean():.1f}")
+    snapf = facts[(facts.date == date) & (facts.hour == hour)]
+    k4.metric("Rain that hour (cells wet)",
+              f"{snapf[snapf.rain_mm >= 0.1].weather_cell_id.nunique()}/"
+              f"{snapf.weather_cell_id.nunique()}")
+
+    st.markdown("#### Camera detail")
+    pick = st.selectbox("Camera", sorted(m.index.astype(str).tolist()),
+                        format_func=lambda c: f"{c} — {cams.loc[c, 'name'][:60]}")
+    row = cams.loc[pick]
+    d1, d2 = st.columns([2, 1.3])
+    with d1:
+        h = hourly[hourly.camera_id == pick]
+        day = h[h.date == date].sort_values("hour")
+        fig2 = go.Figure()
+        fig2.add_bar(x=day.hour, y=day.mean_vpf, name="this day",
+                     marker_color=CLUSTER_COLORS.get(int(row.cluster), "#888"))
+        base = h.groupby("hour").mean_vpf.median()
+        fig2.add_scatter(x=base.index, y=base.values, name="camera median (all week)",
+                         line=dict(color="#333", dash="dot"))
+        fig2.update_layout(height=260, margin=dict(l=0, r=0, t=10, b=0),
+                           xaxis_title="hour", yaxis_title="occupancy (vpf)",
+                           legend=dict(orientation="h", y=1.15))
+        st.plotly_chart(fig2, width="stretch")
+        st.caption(f"Archetype: **{row.cluster_name}** · peak hour {int(row.profile_peak_hour)} "
+                   f"· missing camera-hours {row.miss_share:.0%} · "
+                   f"lat {row.latitude:.4f} lon {row.longitude:.4f}")
+    with d2:
+        frames = facts[(facts.camera_id == pick) & (facts.date == date) &
+                       (facts.hour == hour)].sort_values("ts")
+        if frames.empty:
+            st.info("No frame captured for this camera-hour (missing observation — "
+                    "not zero traffic).")
+        else:
+            sel = st.select_slider("Frame", options=frames.index.tolist(),
+                                   format_func=lambda i: frames.loc[i, "ts"].strftime("%H:%M"))
+            f = frames.loc[sel]
+            p = os.path.join(ROOT, f.image_path)
+            if os.path.exists(p):
+                st.image(p, width="stretch")
+            st.caption(frame_caption(f))
+
+# -------------------------------------------------------------- Pattern Discovery
+elif page == "Pattern Discovery":
+    st.title("Pattern Discovery")
+    st.markdown('<div class="sub">Three recurring daily shapes, learned from '
+                'shape-normalized occupancy profiles (field-of-view effects removed).</div>',
+                unsafe_allow_html=True)
+
+    z = profile_z(prof)
+    fig = go.Figure()
+    for k in CLUSTER_ORDER:
+        idx = cams.index[cams.cluster == k].intersection(z.index)
+        if len(idx) == 0:
+            continue
+        for c in idx:
+            fig.add_scatter(x=list(z.columns), y=z.loc[c].values, mode="lines",
+                            line=dict(color=CLUSTER_COLORS[k], width=0.7),
+                            opacity=0.25, showlegend=False, hoverinfo="skip")
+        p = prof.loc[idx].mean()
+        zz = (p - p.mean()) / (p.std() + 1e-9)
+        fig.add_scatter(x=list(prof.columns), y=zz.values, mode="lines+markers",
+                        line=dict(color=CLUSTER_COLORS[k], width=3.5),
+                        name=f"{CLUSTER_NAMES[k]} (n={len(idx)})",
+                        hovertemplate="hour %{x}: z=%{y:.2f}<extra></extra>")
+    fig.update_layout(height=430, xaxis_title="hour of day",
+                      yaxis_title="occupancy (z within camera)",
+                      margin=dict(l=0, r=0, t=10, b=0),
+                      legend=dict(orientation="h", y=1.12))
+    st.plotly_chart(fig, width="stretch")
+
+    a, bcol = st.columns([1, 1])
+    with a:
+        st.markdown("#### Mean profile per archetype")
+        tbl = prof.copy()
+        tbl["cluster"] = cams.cluster
+        agg = tbl.groupby("cluster").mean().round(3)
+        agg.index = [f"{CLUSTER_NAMES[k]} ({(cams.cluster == k).sum()})" for k in agg.index]
+        st.dataframe(agg, width="stretch")
+    with bcol:
+        st.markdown("#### Weekday vs weekend (descriptive)")
+        st.caption("Only one Saturday and one Sunday in the data — descriptive of this "
+                   "week only, not typical Bangkok weekends.")
+        f = facts.copy()
+        f["daytype"] = f.dow.isin(["Sat", "Sun"]).map({True: "weekend", False: "weekday"})
+        ww = (f.groupby(["camera_id", "daytype"]).vpf_union.mean().unstack())
+        ww["ratio"] = ww["weekend"] / ww["weekday"]
+        ww["cluster"] = cams.cluster
+        r = ww.groupby("cluster")["ratio"].median().round(2)
+        r.index = [CLUSTER_NAMES[k] for k in r.index]
+        st.dataframe(r.to_frame("weekend/weekday median occupancy ratio"),
+                     width="stretch")
+        st.caption("Ratio computed per camera, then median within archetype.")
+
+    st.markdown("#### Validation")
+    v1, v2, v3 = st.columns(3)
+    v1.metric("Silhouette (block features, k=3)", "0.541")
+    v2.metric("Seed stability (ARI, 20 seeds)", "1.000")
+    v3.metric("Cross-representation ARI", "0.236")
+    st.caption("Primary partition = am/mid/pm relative-occupancy features. Profile-space "
+               "clustering finds the same 3 archetypes but assigns ~ARI 0.24 differently — "
+               "reported as a sensitivity note, not hidden.")
+
+    st.markdown("#### Camera table")
+    st.dataframe(cams.reset_index(drop=True)[["camera_id", "name", "cluster_name",
+                                              "profile_peak_hour", "miss_share", "latitude",
+                                              "longitude"]]
+                 .sort_values(["cluster_name", "camera_id"]).rename(columns={
+                     "camera_id": "id", "name": "location",
+                     "cluster_name": "archetype", "profile_peak_hour": "peak h",
+                     "miss_share": "missing share"}),
+                 width="stretch", height=320)
+
+# ------------------------------------------------------- Data Quality & Rainfall
+else:
+    st.title("Data Quality & Rainfall")
+    st.markdown('<div class="sub">What the pipeline validated, and why the rainfall '
+                'association is reported as inconclusive.</div>', unsafe_allow_html=True)
+
+    q1, q2, q3, q4 = st.columns(4)
+    q1.metric("Frames ingested", "61,319")
+    q2.metric("Frames inferenced", f"{len(facts):,}")
+    q3.metric("Blank frames excluded", "504")
+    q4.metric("Processing errors", "0")
+
+    st.markdown("### Rainfall association — sensitivity is the finding")
+    rm = load_dash_csv("dash_rain_models.csv")
+    base = rm[rm.spec == "B-all hourly (primary)"].beta.iloc[0]
+    fig = go.Figure()
+    order = ["B-all hourly (primary)", "B-focus hourly",
+             "A: cam+date+hour FE (frame)", "B: cam+date-hour FE (frame)"]
+    sub = rm[rm.spec.isin(order)].set_index("spec").loc[order].reset_index()
+    fig.add_bar(x=sub.spec, y=sub.beta, marker_color="#2E86AB",
+                error_y=dict(type="data", array=1.96 * sub.se, color="#333"),
+                name="main specifications")
+    lo = rm[rm.spec.str.startswith(("drop cell", "drop date"))]
+    fig.add_bar(x=lo.spec, y=lo.beta, marker_color=["#C0392B" if v > 0 else "#7F8C8D"
+                                                    for v in lo.beta],
+                name="leave-one-out")
+    fig.add_hline(y=0, line_color="#000", line_width=1)
+    fig.update_layout(height=430, yaxis_title="β (vpf per mm rain/h)",
+                      xaxis_title="", margin=dict(l=0, r=0, t=10, b=0),
+                      legend=dict(orientation="h", y=1.1), xaxis_tickangle=-35)
+    st.plotly_chart(fig, width="stretch")
+    st.caption("Bars = one-way weather-cell × date-hour clustered SEs (95%). Red = sign "
+               "reverses when one weather cell or one date is dropped. Reported as an "
+               "inconclusive association, not an effect estimate.")
+
+    st.markdown("### Missing observations vs rainfall")
+    miss = load_dash_csv("dash_missingness.csv")
+    md = load_dash_csv("dash_missingness_by_date.csv")
+    c1, c2 = st.columns(2)
+    with c1:
+        fig = go.Figure()
+        fig.add_bar(x=miss.bucket.astype(str), y=100 * miss.mean_frac_missing,
+                    marker_color="#2E86AB", name="mean estimated missing %")
+        fig.add_scatter(x=miss.bucket.astype(str), y=100 * miss.pct_hours_zero_frames,
+                        mode="lines+markers", name="hours with zero frames",
+                        line=dict(color="#F18F01"))
+        fig.update_layout(height=300, yaxis_title="%", xaxis_title="rain bucket (mm/h)",
+                          margin=dict(l=0, r=0, t=10, b=0),
+                          legend=dict(orientation="h", y=1.2))
+        st.plotly_chart(fig, width="stretch")
+        st.caption("No monotonic increase with rainfall intensity.")
+    with c2:
+        md["is27"] = md.date == "2026-08-27"
+        fig = go.Figure(go.Bar(x=md.date.str[5:], y=100 * md.mean_frac_missing,
+                               marker_color=["#C0392B" if v else "#7F8C8D"
+                                             for v in md.is27]))
+        fig.update_layout(height=300, yaxis_title="% estimated missing",
+                          xaxis_title="date (2026)", margin=dict(l=0, r=0, t=10, b=0))
+        st.plotly_chart(fig, width="stretch")
+        st.caption("27 Aug: date-associated capture deficit (18.6% vs 1.5–2.2%). "
+                   "Cause undetermined; 29 Aug was the wettest day but had normal capture.")
+
+    st.markdown("### Detector validation")
+    st.info("100-frame hand-labeled eval set is being labeled (Nov 18–19). "
+            "Per-class precision/recall and count error, wet vs dry, land here when complete.")
+    st.markdown("### Data engineering (what the pipeline caught)")
+    st.dataframe(pd.DataFrame([
+        ["Timestamp serialization", "24% of frames corrupted before fix",
+         "CSV int round-trip: 07:00:57 → 70057"],
+        ["Dead-camera detection", "504 blank frames identified",
+         "Pure-white frame stats; excluded from sampling"],
+        ["Weather join alignment", "off-by-one on every row",
+         "Preceding-hour interval rule verified against minutely data"],
+        ["Batch inference integrity", "short-batch desync prevented",
+         "len(outs) != len(chunk) → per-image fallback"],
+        ["Final fact table", "26,832 rows, 0 errors",
+         "Union-box VPF, per-image dims, cluster-robust diagnostics"],
+    ], columns=["Control", "Outcome", "Mechanism"]), width="stretch", hide_index=True)

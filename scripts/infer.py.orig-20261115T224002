@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Stage 2: YOLO vehicle detection -> fact table.
+
+Reads data/manifest.csv, runs batched COCO YOLO inference on GPU,
+aggregates per-frame detections to the fact-table contract, joins
+weather from camera_weather.json, writes Parquet + DuckDB.
+
+Usage:
+  .venv/bin/python scripts/infer.py --smoke          # ~200 frames, both models, prints timing
+  .venv/bin/python scripts/infer.py --model yolo11m  # full manifest run (resumable)
+"""
+import argparse, json, sqlite3, sys, time
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+DET_CLASSES = {"car": "n_car", "bus": "n_bus", "truck": "n_truck", "motorcycle": "n_motorcycle",
+               "van": "n_car"}  # map van->car; keep bus/truck/motorcycle; ignore rest
+DETECTOR_VERSION = "coco-pretrained-default-conf0.25-iou0.6"
+
+def load_weather():
+    w = json.load(open(ROOT / "camera_weather.json"))
+    # camera_id -> (cell_key, times list, precip list)
+    out = {}
+    for cam, v in w.items():
+        out[cam] = {"cell": f"{v['cell'][0]}_{v['cell'][1]}",
+                    "times": v["hourly"]["time"],
+                    "rain": v["hourly"]["precipitation"]}
+    return out
+
+def rain_for(cam_ts, wt):
+    """cam_ts: 'YYYYMMDD_HHMMSS' (Asia/Bangkok). Open-Meteo hourly label = END of
+    the preceding hour (label 17:00 covers 16:00-17:00). Map frame time to the
+    interval containing it: interval label = floor(hour)+1."""
+    d, t = cam_ts.split("_")
+    hh = int(t[:2])
+    label = f"{d[:4]}-{d[4:6]}-{d[6:8]}T{hh+1:02d}:00" if hh < 23 else f"{d[:4]}-{d[4:6]}-{d[6:8]}T23:00"
+    # interval containing frame = [label-1h, label); find by matching hour
+    # times are ISO 'YYYY-MM-DDTHH:MM' Bangkok tz
+    want = f"{d[:4]}-{d[4:6]}-{d[6:8]}T{hh:02d}:00"
+    try:
+        i = wt["times"].index(want)
+    except ValueError:
+        return None, None
+    return wt["rain"][i], want  # rain over [want, want+1h)
+
+def union_box_area(boxes):
+    """boxes: list of (x1,y1,x2,y2). Exact union area via x-interval sweep."""
+    if len(boxes) == 0:
+        return 0.0
+    xs = sorted({b[0] for b in boxes} | {b[2] for b in boxes})
+    total = 0.0
+    for x1, x2 in zip(xs[:-1], xs[1:]):
+        w = x2 - x1
+        if w <= 0:
+            continue
+        # y-intervals of boxes covering this slab
+        iv = sorted((b[1], b[3]) for b in boxes if b[0] <= x1 and b[2] >= x2)
+        covered, cur_e = 0.0, None
+        for a, b in iv:
+            if cur_e is None or a > cur_e:
+                if cur_e is not None:
+                    covered += cur_e - s
+                s, cur_e = a, b
+            else:
+                cur_e = max(cur_e, b)
+        if cur_e is not None:
+            covered += cur_e - s
+        total += w * covered
+    return total
+
+def run(model_name, limit=None, out_prefix="fact"):
+    from ultralytics import YOLO
+    from PIL import Image
+    import numpy as np
+
+    manifest = pd.read_csv(ROOT / "data" / "manifest.csv", dtype={"camera_id": str})
+    manifest = manifest.sample(frac=1, random_state=7).reset_index(drop=True)  # spread cameras
+    if limit:
+        manifest = manifest.head(limit)
+    weather = load_weather()
+    model = YOLO(model_name)
+    imgsz = 640
+    results = []
+    t0 = time.time()
+    B = 32
+    for start in range(0, len(manifest), B):
+        chunk = manifest.iloc[start:start + B]
+        paths = [str(ROOT / p) for p in chunk["relpath"]]
+        try:
+            outs = model.predict(paths, imgsz=imgsz, batch=B, verbose=False, stream=False)
+        except Exception:
+            outs = []
+            for p in paths:
+                try:
+                    outs.extend(model.predict(p, imgsz=imgsz, verbose=False))
+                except Exception as e:
+                    outs.append(e)
+        for _, row, o in zip(chunk.iterrows(), outs):
+            if isinstance(o, Exception):
+                results.append({"camera_id": row["camera_id"], "timestamp": f"{row['date']}_{row['time']}",
+                                "relpath": row["relpath"], "error": str(o)[:200]})
+                continue
+            boxes = o.boxes
+            counts = {"n_car": 0, "n_bus": 0, "n_truck": 0, "n_motorcycle": 0}
+            kept = []
+            confs = []
+            for c, xyxy, cf in zip(boxes.cls.cpu().numpy(), boxes.xyxy.cpu().numpy(),
+                                   boxes.conf.cpu().numpy()):
+                cname = model.names[int(c)]
+                col = DET_CLASSES.get(cname)
+                if col is None:
+                    continue
+                counts[col] += 1
+                kept.append(tuple(map(float, xyxy)))
+                confs.append(float(cf))
+            with Image.open(ROOT / row["relpath"]) as im:
+                W, H = im.size
+            wt = weather.get(row["camera_id"])
+            rain, wts = rain_for(f"{row['date']}_{row['time']}", wt) if wt else (None, None)
+            results.append({
+                "camera_id": row["camera_id"],
+                "timestamp": f"{row['date']}T{row['time'][:2]}:{row['time'][2:4]}:{row['time'][4:6]}",
+                "image_path": row["relpath"], "image_width": W, "image_height": H,
+                **counts, "n_total": sum(counts.values()),
+                "vpf_union": union_box_area(kept) / (W * H),
+                "vpf_sum": sum((b[2]-b[0])*(b[3]-b[1]) for b in kept) / (W * H),
+                "mean_detection_confidence": float(sum(confs)/len(confs)) if confs else None,
+                "weather_cell_id": wt["cell"] if wt else None,
+                "rain_mm": rain, "weather_interval_start": wts,
+                "sampling_strategy": row["sampling_strategy"],
+            })
+        done = min(start + B, len(manifest))
+        if done % 640 < B or limit:
+            print(f"{done}/{len(manifest)} elapsed={time.time()-t0:.0f}s rate={done/max(1,time.time()-t0):.1f} img/s", flush=True)
+    df = pd.DataFrame(results)
+    df["detector_model"] = model_name
+    df["detector_version"] = DETECTOR_VERSION
+    df["inference_run_id"] = time.strftime("%Y%m%dT%H%M%S")
+    out = ROOT / f"data/{out_prefix}_{model_name}.parquet"
+    df.to_parquet(out, index=False)
+    print("wrote", out, len(df), "rows; errors:", int(df['error'].notna().sum()) if 'error' in df else 0)
+    if limit:
+        v = df.dropna(subset=["vpf_union"])
+        print(v[["n_total", "n_car", "n_motorcycle", "vpf_union", "mean_detection_confidence"]].describe().round(3))
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--model", default="yolo11m.pt")
+    a = ap.parse_args()
+    if a.smoke:
+        for m in ("yolo11n.pt", "yolo11m.pt"):
+            print("==", m)
+            run(m, limit=200)
+    else:
+        run(a.model)

@@ -1,0 +1,61 @@
+=== 1. frame-level models (correct cluster SE, conventional adj)
+A: cam+date+hour FE: beta=-0.00099 se=0.00059 t=-1.69 | n=26478 clusters=933
+B: cam+date-hour FE: beta=-0.00059 se=0.00074 t=-0.80 | n=26478 clusters=933
+
+=== 2. hourly camera-level aggregation (06:00-20:59, consistent with frame models)
+camera-hours: 10305 | cameras: 100
+B-all HOURLY  (primary):  beta=-0.00037 se=0.00074 t=-0.49 n=10305 clusters=933
+B-focus HOURLY (sensit.): beta=-0.00210 se=0.00175 t=-1.20 n=1544 clusters=515
+B-frame (sampling sensit): beta=-0.00059 se=0.00074 t=-0.80 n=26478 clusters=933
+
+=== 3. leave-one-out robustness (B-all hourly)
+leave-one-cell-out:
+  drop 13.673_100.486: beta=-0.00056 se=0.00074 t=-0.75 n=10099
+  drop 13.673_100.569: beta=-0.00036 se=0.00081 t=-0.45 n=9790
+  drop 13.673_100.651: beta=-0.00008 se=0.00075 t=-0.10 n=10200
+  drop 13.743_100.496: beta=-0.00045 se=0.00094 t=-0.48 n=6287
+  drop 13.743_100.579: beta=+0.00066 se=0.00088 t=+0.74 n=8554
+  drop 13.743_100.661: beta=-0.00037 se=0.00076 t=-0.49 n=10202
+  drop 13.814_100.423: beta=-0.00038 se=0.00084 t=-0.45 n=9996
+  drop 13.814_100.506: beta=-0.00134 se=0.00078 t=-1.73 n=9170
+  drop 13.814_100.588: beta=-0.00024 se=0.00080 t=-0.30 n=8142
+leave-one-date-out:
+  drop 2026-08-25: beta=-0.00032 se=0.00077 t=-0.42 n=8805
+  drop 2026-08-26: beta=-0.00039 se=0.00075 t=-0.52 n=8805
+  drop 2026-08-27: beta=-0.00083 se=0.00083 t=-1.00 n=9000
+  drop 2026-08-28: beta=-0.00069 se=0.00074 t=-0.94 n=8805
+  drop 2026-08-29: beta=+0.00141 se=0.00098 t=+1.44 n=8805
+  drop 2026-08-30: beta=-0.00057 se=0.00079 t=-0.72 n=8805
+  drop 2026-08-31: beta=-0.00061 se=0.00080 t=-0.76 n=8805
+
+=== 4. per-cell temporal slopes (corrected: intercept+camFE[+hourFE])
+  all-cam       : 6+/3- of 9 | 673:+0.0050(0.0042) 673:-0.0028(0.0022) 673:-0.0012(0.0043) 743:+0.0023(0.0015) 743:+0.0005(0.0009) 743:+0.0003(0.0001) 814:+0.0004(0.0005) 814:-0.0008(0.0022) 814:+0.0012(0.0015)
+  all-cam +hourFE: 2+/7- of 9 | 673:-0.0003(0.0037) 673:-0.0019(0.0024) 673:-0.0025(0.0047) 743:-0.0026(0.0015) 743:-0.0011(0.0009) 743:+0.0002(0.0002) 814:+0.0001(0.0007) 814:-0.0017(0.0019) 814:-0.0000(0.0010)
+  focus         : 4+/1- of 5 | 673:-0.0059(0.0036) 743:+0.0026(0.0018) 743:+0.0029(0.0013) 743:+0.0003(0.0001) 814:+0.0004(0.0019)
+  focus   +hourFE: 2+/3- of 5 | 673:-0.0036(0.0042) 743:-0.0016(0.0017) 743:+0.0006(0.0015) 743:+0.0002(0.0002) 814:-0.0012(0.0015)
+
+=== 5. missingness — ALL cameras, complete grid (hours 06-21)
+camera-hour cells: 10878 | cameras: 100 | cams with zero-frame hours: 98
+           n  mean_frac_missing  pct_hours_zero_frames
+bucket                                                
+0       3806             0.0557                 0.0468
+0-0.5   4076             0.0465                 0.0140
+0.5-1   1096             0.0093                 0.0027
+1-2     1120             0.0386                 0.0152
+2-4      603             0.0116                 0.0000
+4+       177             0.0047                 0.0000
+by date: {'2026-08-25': 0.0223, '2026-08-26': 0.0205, '2026-08-27': 0.1856, '2026-08-28': 0.0152, '2026-08-29': 0.0216, '2026-08-30': 0.0153, '2026-08-31': 0.0174}
+within-date excess missing by bucket (frac_missing minus date mean):
+           n  mean_excess  median_excess
+bucket                                  
+0       3806       0.0115        -0.0205
+0-0.5   4076       0.0012        -0.0174
+0.5-1   1096      -0.0281        -0.0174
+1-2     1120       0.0089        -0.0174
+2-4      603      -0.0223        -0.0216
+4+       177      -0.0814        -0.0216
+rain by date (mean mm/h): {'2026-08-25': 0.21, '2026-08-26': 0.12, '2026-08-27': 0.58, '2026-08-28': 0.67, '2026-08-29': 1.06, '2026-08-30': 0.32, '2026-08-31': 0.84}
+
+=== 6. heavy-rain composition (corrected wording)
+frames>4mm: 469 | hour12 share: 76.3 % | hour12+13: 88.7 % | distinct date-hours: 9 | dates: 5
+dashboard exports written: dash_missingness.csv, dash_missingness_by_date.csv, dash_rain_models.csv

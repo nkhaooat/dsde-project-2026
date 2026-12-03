@@ -1,0 +1,1040 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-05-31T22:37:44Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 692446648,
+  "lat": 13.7804047,
+  "lon": 100.4225441,
+  "tags": {
+    "alt_name": "สถานีขนส่งสายใต้ใหม่ (ฉิมพลี)",
+    "amenity": "bus_station",
+    "name": "สถานีขนส่งผู้โดยสารกรุงเทพ (ถนนบรมราชชนนี)",
+    "name:en": "Sai Tai Mai",
+    "name:ru": "Сай Тай Май"
+  }
+},
+{
+  "type": "node",
+  "id": 1157481788,
+  "lat": 13.7046933,
+  "lon": 100.4212026,
+  "tags": {
+    "amenity": "marketplace"
+  }
+},
+{
+  "type": "node",
+  "id": 1255818005,
+  "lat": 13.7610789,
+  "lon": 100.4156999,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดน้ำคลองลัดมะยม",
+    "name:en": "Khlong Lat Mayom Floating Market",
+    "name:th": "floating market",
+    "opening_hours": "Sa-Su 08:00-17:00"
+  }
+},
+{
+  "type": "node",
+  "id": 1325229369,
+  "lat": 13.7568382,
+  "lon": 100.4954313,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "Public Minivan Station (to Kanchanaburi / Koh Chang)"
+  }
+},
+{
+  "type": "node",
+  "id": 1625414970,
+  "lat": 13.7075240,
+  "lon": 100.4271250,
+  "tags": {
+    "alt_name": "ตลาดน้ำวัดนิมมานรดี",
+    "amenity": "marketplace",
+    "name": "ตลาดน้ำคลองภาษีเจริญ วัดนิมมานรดี"
+  }
+},
+{
+  "type": "node",
+  "id": 1627884610,
+  "lat": 13.7110019,
+  "lon": 100.4096502,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "วิน วิน พลาซ่า",
+    "name:en": "Win Win Plaza",
+    "name:th": "วิน วิน พลาซ่า"
+  }
+},
+{
+  "type": "node",
+  "id": 1681039896,
+  "lat": 13.6963526,
+  "lon": 100.5453658,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "นราราม 3",
+    "name:en": "Nararam 3",
+    "network": "BRT",
+    "public_transport": "station",
+    "ref": "B5",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1690066973,
+  "lat": 13.8061340,
+  "lon": 100.5740746,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "MRT ลาดพร้าว",
+    "name:en": "MRT Lat Phrao MRT",
+    "railway": "subway_entrance",
+    "ref": "4",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2090403344,
+  "lat": 13.6939354,
+  "lon": 100.5000723,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "สะพานพระราม 3",
+    "name:en": "Rama III Bridge",
+    "network": "BRT",
+    "public_transport": "station",
+    "ref": "B11",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2093901408,
+  "lat": 13.7158923,
+  "lon": 100.4789498,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "ราชพฤกษ์",
+    "name:en": "Ratchaphruek",
+    "network": "BRT",
+    "public_transport": "station",
+    "ref": "B12",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2107224382,
+  "lat": 13.7981268,
+  "lon": 100.5486834,
+  "tags": {
+    "amenity": "bus_station",
+    "building": "train_station",
+    "bus": "yes",
+    "designation": "ทางออกประตูสวนจตุจักร",
+    "name": "รถไฟฟ้าใต้ดิน สถานีกำเเพงเพชร",
+    "name:en": "Phet Kamphaeng MRT",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 2112444955,
+  "lat": 13.7279394,
+  "lon": 100.5741254,
+  "tags": {
+    "amenity": "marketplace",
+    "facebook": "westone",
+    "level": "1",
+    "name": "west one",
+    "opening_hours": "11:00-21:00",
+    "parking": "yes",
+    "payment:credit_cards": "yes",
+    "type": "luxury bag"
+  }
+},
+{
+  "type": "node",
+  "id": 2156104165,
+  "lat": 13.7286838,
+  "lon": 100.5318283,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดกลางคืนพัฒน์พงษ์",
+    "name:en": "Patpong Night Market",
+    "name:th": "ตลาดกลางคืนพัฒน์พงษ์",
+    "opening_hours": "Mo-Su 18:00-00:00"
+  }
+},
+{
+  "type": "node",
+  "id": 2156126350,
+  "lat": 13.7236559,
+  "lon": 100.5787260,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Soi 38 Nightmarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2327064796,
+  "lat": 13.7670301,
+  "lon": 100.5390371,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "ท่ารถตู้ใต้ทางด่วนอนุสาวรีย์ชัยสมรภูมิ",
+    "name:en": "Victory Monument (beneath expressway) van station"
+  }
+},
+{
+  "type": "node",
+  "id": 2822566466,
+  "lat": 13.7803993,
+  "lon": 100.4230508,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "Southern Bus Terminal (Sai Tai Taling Chan)",
+    "name:en": "Southern Bus Terminal (Sai Tai Mai)",
+    "name:ru": "Южный автобусный терминал Бангкок",
+    "note": "open since 2007!"
+  }
+},
+{
+  "type": "node",
+  "id": 2987127004,
+  "lat": 13.7567507,
+  "lon": 100.5635981,
+  "tags": {
+    "amenity": "marketplace"
+  }
+},
+{
+  "type": "node",
+  "id": 3096831601,
+  "lat": 13.7012505,
+  "lon": 100.5369207,
+  "tags": {
+    "addr:housenumber": "303/20",
+    "addr:postcode": "10120",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนรัชดาภิเษก",
+    "amenity": "marketplace",
+    "name": "Homegate Real Estate Co. Ltd.",
+    "office": "estate_agent",
+    "phone": "+66 922 5454 58",
+    "source": "Owner",
+    "website": "http://www.homegate.co.th"
+  }
+},
+{
+  "type": "node",
+  "id": 3440625084,
+  "lat": 13.7567055,
+  "lon": 100.5184007,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Night market"
+  }
+},
+{
+  "type": "node",
+  "id": 3724152155,
+  "lat": 13.7792638,
+  "lon": 100.5711482,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดสดเกียรติทงชัย",
+    "name:en": "Kiat Thongchai Market",
+    "name:th": "ตลาดสดเกียรติทงชัย"
+  }
+},
+{
+  "type": "node",
+  "id": 3742274015,
+  "lat": 13.8222209,
+  "lon": 100.5323531,
+  "tags": {
+    "amenity": "marketplace",
+    "designation": "Night market",
+    "name": "Siam Gypsy Market"
+  }
+},
+{
+  "type": "node",
+  "id": 3971793710,
+  "lat": 13.7285470,
+  "lon": 100.5197097,
+  "tags": {
+    "amenity": "marketplace"
+  }
+},
+{
+  "type": "node",
+  "id": 3977890869,
+  "lat": 13.7450240,
+  "lon": 100.5072785,
+  "tags": {
+    "amenity": "marketplace",
+    "name:en": "Market - telephone parts"
+  }
+},
+{
+  "type": "node",
+  "id": 3977891081,
+  "lat": 13.7596228,
+  "lon": 100.5034318,
+  "tags": {
+    "amenity": "marketplace",
+    "name:en": "Street food market"
+  }
+},
+{
+  "type": "node",
+  "id": 3977891361,
+  "lat": 13.7421448,
+  "lon": 100.5106099,
+  "tags": {
+    "amenity": "marketplace",
+    "note": "Vegetables market"
+  }
+},
+{
+  "type": "node",
+  "id": 4134821296,
+  "lat": 13.7191666,
+  "lon": 100.5216761,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 4166678294,
+  "lat": 13.7059822,
+  "lon": 100.6010049,
+  "tags": {
+    "addr:street": "สุขุมวิท 50",
+    "amenity": "bus_station",
+    "bus": "yes",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 4228110892,
+  "lat": 13.7559614,
+  "lon": 100.4545190,
+  "tags": {
+    "amenity": "marketplace",
+    "name:en": "Bang Phrom Market",
+    "opening_hours": "Su, Tu, Fr"
+  }
+},
+{
+  "type": "node",
+  "id": 4318867589,
+  "lat": 13.8219572,
+  "lon": 100.5571687,
+  "tags": {
+    "addr:street": "วิภาวดีรังสิต 13",
+    "amenity": "bus_station",
+    "name": "สมบัติทัวร์"
+  }
+},
+{
+  "type": "node",
+  "id": 4462974992,
+  "lat": 13.7451792,
+  "lon": 100.5144465,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "มังกร2. จิระโรยขนส่ง",
+    "name:th": "มังกร2. จิระโรยขนส่ง"
+  }
+},
+{
+  "type": "node",
+  "id": 4532243704,
+  "lat": 13.7678986,
+  "lon": 100.5050172,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Na Krung Thewes"
+  }
+},
+{
+  "type": "node",
+  "id": 4548468400,
+  "lat": 13.7429703,
+  "lon": 100.5861489,
+  "tags": {
+    "amenity": "marketplace"
+  }
+},
+{
+  "type": "node",
+  "id": 4605865763,
+  "lat": 13.7380924,
+  "lon": 100.5172326,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Market"
+  }
+},
+{
+  "type": "node",
+  "id": 4638937625,
+  "lat": 13.7807569,
+  "lon": 100.4240617,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "Van Station"
+  }
+},
+{
+  "type": "node",
+  "id": 4969354723,
+  "lat": 13.7800256,
+  "lon": 100.4244444,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "ท่ารถเมล์สายใต้ใหม่ (ตลิ่งชัน)",
+    "name:en": "Sai Tai Taling Chan City Bus Terminal",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 5313270376,
+  "lat": 13.7321444,
+  "lon": 100.5614592,
+  "tags": {
+    "amenity": "marketplace"
+  }
+},
+{
+  "type": "node",
+  "id": 5556240034,
+  "lat": 13.7097638,
+  "lon": 100.5637430,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "ท่าเรือคลองเตย",
+    "name:en": "Khlong Toei Port",
+    "name:th": "ท่าเรือคลองเตย",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 6360496685,
+  "lat": 13.8219527,
+  "lon": 100.5570513,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "Sombat Tour bus station"
+  }
+},
+{
+  "type": "node",
+  "id": 6372474518,
+  "lat": 13.6973759,
+  "lon": 100.5102371,
+  "tags": {
+    "amenity": "marketplace",
+    "description": "This market stall sell fresh food.\nIt's open in the morning; close around late morning.",
+    "name": "Morning market stall"
+  }
+},
+{
+  "type": "node",
+  "id": 7041806402,
+  "lat": 13.7544392,
+  "lon": 100.5047921,
+  "tags": {
+    "amenity": "marketplace",
+    "name:en": "Amulet Market"
+  }
+},
+{
+  "type": "node",
+  "id": 7141808836,
+  "lat": 13.7839247,
+  "lon": 100.5207350,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดวัดน้อยนพคุณ",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7231919792,
+  "lat": 13.7039951,
+  "lon": 100.4198519,
+  "tags": {
+    "addr:city": "แขวงบางแค",
+    "addr:postcode": "10160",
+    "addr:street": "บางแค 4",
+    "amenity": "marketplace",
+    "name": "ตลาดสองคุณจ่า",
+    "opening_hours": "10:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 8568502419,
+  "lat": 13.7551271,
+  "lon": 100.5420577,
+  "tags": {
+    "amenity": "bus_station",
+    "name:en": "Train station Abel"
+  }
+},
+{
+  "type": "node",
+  "id": 9452011776,
+  "lat": 13.8001935,
+  "lon": 100.5407927,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "อู่กำแพงเพชร",
+    "name:en": "Kamphaeng Phet Bus Depot",
+    "name:th": "กลุ่มปฏิบัติการเดินรถที่ 1 เขตการเดินรถที่ 8 (อู่กำแพงเพชร)",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 9457255019,
+  "lat": 13.7201134,
+  "lon": 100.3961351,
+  "tags": {
+    "amenity": "marketplace",
+    "description": "Local food market/Cafeteria",
+    "name": "Talat Sai 2"
+  }
+},
+{
+  "type": "node",
+  "id": 9457838248,
+  "lat": 13.7133329,
+  "lon": 100.4598326,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "อู่กัลปพฤกษ์ (ขสมก.)",
+    "name:en": "Kalapapruek Bus Depot",
+    "name:th": "กลุ่มปฏิบัติการเดินรถที่ 2 เขตการเดินรถที่ 5 (อู่กัลปพฤกษ์)",
+    "operator": "BMTA",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 9465720313,
+  "lat": 13.7451498,
+  "lon": 100.3950921,
+  "tags": {
+    "amenity": "marketplace",
+    "description": "Morning Fresh Market, Evening Food Market",
+    "name": "ตลาดสี่แยกทศกัณฑ์",
+    "name:en": "Thosakan Fresh Market",
+    "name:th": "ตลาดสี่แยกทศกัณฑ์"
+  }
+},
+{
+  "type": "node",
+  "id": 9561902029,
+  "lat": 13.7858496,
+  "lon": 100.3901683,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "อู่บรมราชชนนี",
+    "name:en": "Borommaratchachonnani Bus Depot",
+    "name:th": "อู่บรมราชชนนี",
+    "network": "BMTA",
+    "network:wikidata": "Q4855217",
+    "operator": "BMTA",
+    "operator:wikidata": "Q4855217",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 9661240349,
+  "lat": 13.7157595,
+  "lon": 100.5654237,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "อู่คลองเตย",
+    "network": "BMTA",
+    "operator": "BMTA",
+    "public_transport": "station",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9702921494,
+  "lat": 13.7318716,
+  "lon": 100.5301181,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "ท่ารถวัดหัวลำโพง",
+    "name:en": "Wat Hua Lamphong Bus Terminal",
+    "name:th": "ท่ารถวัดหัวลำโพง",
+    "public_transport": "station",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9733114201,
+  "lat": 13.7593872,
+  "lon": 100.5728809,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "อู่พระราม 9",
+    "network": "BMTA",
+    "operator": "BMTA",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 10101111615,
+  "lat": 13.7645566,
+  "lon": 100.5694622,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 10750002883,
+  "lat": 13.7700421,
+  "lon": 100.5726439,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "The Street Ratchada Night Market",
+    "opening_hours": "Mo-Su 17:00-23:00",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 10958212086,
+  "lat": 13.7359365,
+  "lon": 100.5315082,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดนัดจุฬา",
+    "name:en": "Chula Flea Market",
+    "name:th": "ตลาดนัดจุฬา",
+    "seasonal": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10998234682,
+  "lat": 13.7398459,
+  "lon": 100.5162847,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "local_ref": "รับ",
+    "name": "สถานีกรุงเทพ (หัวลำโพง)",
+    "name:en": "Bangkok Station (Hua Lamphong)",
+    "name:th": "ท่ารถหัวลำโพง",
+    "note": "29 lines/routes",
+    "public_transport": "station",
+    "route_ref": "49;277"
+  }
+},
+{
+  "type": "node",
+  "id": 11189886758,
+  "lat": 13.7636533,
+  "lon": 100.5384608,
+  "tags": {
+    "amenity": "marketplace",
+    "check_date": "2023-09-14",
+    "name": "Fashion walk"
+  }
+},
+{
+  "type": "node",
+  "id": 11189892388,
+  "lat": 13.7647135,
+  "lon": 100.5393008,
+  "tags": {
+    "amenity": "marketplace",
+    "check_date": "2023-09-14",
+    "name": "Victory Hub"
+  }
+},
+{
+  "type": "node",
+  "id": 11209982663,
+  "lat": 13.7591697,
+  "lon": 100.6179719,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "ม.รามคำแหง",
+    "network": "BMA",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 11343052152,
+  "lat": 13.7288653,
+  "lon": 100.5721005,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "ซอยสุขุมวิท 41",
+    "name:en": "Soi Sukhumvit 41",
+    "name:ja": "ソイスクムウィット41",
+    "source": "bing"
+  }
+},
+{
+  "type": "node",
+  "id": 11369871949,
+  "lat": 13.8205192,
+  "lon": 100.5649875,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดนัดเลียบด่วนแดนเนรมิต",
+    "name:en": "Liabduan Danneramit Night Market",
+    "name:th": "ตลาดนัดเลียบด่วนแดนเนรมิต",
+    "opening_hours": "Mo-Su 16:00-00:00"
+  }
+},
+{
+  "type": "node",
+  "id": 11575695730,
+  "lat": 13.7564465,
+  "lon": 100.5148461,
+  "tags": {
+    "amenity": "marketplace"
+  }
+},
+{
+  "type": "node",
+  "id": 11575695731,
+  "lat": 13.7693300,
+  "lon": 100.5035117,
+  "tags": {
+    "amenity": "marketplace"
+  }
+},
+{
+  "type": "node",
+  "id": 11575740659,
+  "lat": 13.7702225,
+  "lon": 100.5043040,
+  "tags": {
+    "amenity": "marketplace"
+  }
+},
+{
+  "type": "node",
+  "id": 11575743173,
+  "lat": 13.7685483,
+  "lon": 100.5027670,
+  "tags": {
+    "amenity": "marketplace"
+  }
+},
+{
+  "type": "node",
+  "id": 11703060914,
+  "lat": 13.7455550,
+  "lon": 100.5105076,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Street food and fruits"
+  }
+},
+{
+  "type": "node",
+  "id": 12199215508,
+  "lat": 13.7001901,
+  "lon": 100.5417337,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "ถนนจันทน์ใต้ (ขาเข้า)",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 12199215509,
+  "lat": 13.7011744,
+  "lon": 100.5412559,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "ถนนจันทน์ใต้ (ขาออก)",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 12210708407,
+  "lat": 13.7899076,
+  "lon": 100.5622975,
+  "tags": {
+    "addr:district": "ดินแดง",
+    "addr:postcode": "10400",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยวิภาวดีรังสิต 10",
+    "addr:subdistrict": "รัชดาภิเษก",
+    "amenity": "marketplace",
+    "building": "detached",
+    "currency:THB": "yes",
+    "email": "boltring99@gmail.com",
+    "name": "BoltRing - BoltKey",
+    "name:en": "BoltRing - BoltKey",
+    "payment:lightning": "yes",
+    "payment:onchain": "yes",
+    "survey:date": "2024-09-30",
+    "website": "https://geyser.fund/project/boltring"
+  }
+},
+{
+  "type": "node",
+  "id": 12428810731,
+  "lat": 13.8028148,
+  "lon": 100.5492874,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Living animals"
+  }
+},
+{
+  "type": "node",
+  "id": 12454419690,
+  "lat": 13.7864574,
+  "lon": 100.4676282,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "Southern Van-MinibusTerminal Pinklao",
+    "public_transport": "station",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 12468584279,
+  "lat": 13.7639377,
+  "lon": 100.4771577,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดน้ำบางกอกน้อย",
+    "name:en": "Bangkok Noi Floating Market",
+    "name:th": "ตลาดน้ำบางกอกน้อย"
+  }
+},
+{
+  "type": "node",
+  "id": 12491825247,
+  "lat": 13.7838688,
+  "lon": 100.4899341,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดบางพัฒนา",
+    "name:th": "ตลาดบางพัฒนา"
+  }
+},
+{
+  "type": "node",
+  "id": 12509850647,
+  "lat": 13.7230343,
+  "lon": 100.4809559,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดวัดกลาง",
+    "name:en": "Wat Klang Market",
+    "name:th": "ตลาดวัดกลาง",
+    "opening_hours": "Mo-Su 04:00-16:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12651721701,
+  "lat": 13.7505363,
+  "lon": 100.4992699,
+  "tags": {
+    "amenity": "marketplace",
+    "name:en": "Food market"
+  }
+},
+{
+  "type": "node",
+  "id": 12655908301,
+  "lat": 13.7562446,
+  "lon": 100.5178520,
+  "tags": {
+    "amenity": "marketplace",
+    "name:en": "Fruit market"
+  }
+},
+{
+  "type": "node",
+  "id": 12731416537,
+  "lat": 13.7052196,
+  "lon": 100.6009953,
+  "tags": {
+    "amenity": "marketplace",
+    "check_date": "2025-04-05"
+  }
+},
+{
+  "type": "node",
+  "id": 12848306159,
+  "lat": 13.7046666,
+  "lon": 100.5389851,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "ถนนจันทน์",
+    "name:en": "Thanon Chan",
+    "network": "BRT",
+    "public_transport": "station",
+    "ref": "B4",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12848306160,
+  "lat": 13.7124952,
+  "lon": 100.5349634,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "เทคนิคกรุงเทพ",
+    "name:en": "Technic Krungthep",
+    "network": "BRT",
+    "public_transport": "station",
+    "ref": "B3",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12848306161,
+  "lat": 13.7171628,
+  "lon": 100.5326654,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "อาคารสงเคราะห์",
+    "name:en": "Arkan Songkhro",
+    "network": "BRT",
+    "public_transport": "station",
+    "ref": "B2",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12848306162,
+  "lat": 13.7212784,
+  "lon": 100.5305891,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "สาทร",
+    "name:en": "Sathorn",
+    "name:th": "สาทร",
+    "network": "BRT",
+    "public_transport": "station",
+    "ref": "B1",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12915497488,
+  "lat": 13.7495816,
+  "lon": 100.4992409,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดตรอกหม้อ",
+    "name:en": "Trok Mor Morning Market",
+    "opening_hours": "Mo-Su 05:00-10:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13039128401,
+  "lat": 13.7772797,
+  "lon": 100.4844520,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Indy Market Pinklao",
+    "name:th": "ตลาดอินดี้ ปิ่นเกล้า"
+  }
+},
+{
+  "type": "node",
+  "id": 13508839553,
+  "lat": 13.7192197,
+  "lon": 100.5839871,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "description": "The Bangkok Bus Terminal (Eastern) is bus station from Bangkok to Eastern city example Chon Buri, Bang Saen, Pattaya, Rayong, Chanthaburi, Trat etc.",
+    "name": "สถานีขนส่งผู้โดยสารกรุงเทพ (เอกมัย)",
+    "name:en": "Bangkok Bus Terminal (Eastern)",
+    "name:th": "สถานีขนส่งผู้โดยสารกรุงเทพ (เอกมัย)",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 13587105125,
+  "lat": 13.7098453,
+  "lon": 100.5917878,
+  "tags": {
+    "amenity": "marketplace"
+  }
+}
+
+  ]
+}

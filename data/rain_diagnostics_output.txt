@@ -1,0 +1,36 @@
+/home/user01/Project/dsde-project-2026/scripts/rain_diagnostics.py:105: RuntimeWarning: invalid value encountered in sqrt
+  se_clustered = np.sqrt(XtXi @ meat @ XtXi)[-1, -1]
+=== 0. focus camera cell composition
+weather_cell_id
+13.673_100.569    1
+13.743_100.496    6
+13.743_100.579    3
+13.743_100.661    1
+13.814_100.588    4
+
+=== 1. usable wet/dry contrast among FOCUS cameras, daylight 06-20
+daylight date-hours: 103 | focus cams in >=2 cells: 103 | usable mixed (focus cams both states): 22
+median split among usable: {'n_focus_wet': 9.0, 'n_focus_dry': 6.0}
+
+=== 2. missingness vs rain (full corpus, hourly)
+          n  mean_frac_missing  pct_frames_any_missing
+bucket                                                
+0       540             0.0075                  0.0426
+0-0.5   598             0.0222                  0.0401
+0.5-1   170             0.0020                  0.0118
+1-2     174             0.0199                  0.0287
+2-4      86             0.0078                  0.0465
+4+       29             0.0057                  0.0345
+27 Aug only: mean frac_missing 0.076 | other days 0.005
+
+=== 3. 4+ mm heavy-rain frames composition (fact table, daylight)
+n frames: 469 | distinct date-hours: 9 | cells: 9 | cams: 100
+by date: {'2026-08-25': 6, '2026-08-27': 182, '2026-08-29': 147, '2026-08-30': 6, '2026-08-31': 128}
+by cell: {'13.743_100.496': 204, '13.743_100.579': 92, '13.814_100.588': 58, '13.673_100.569': 41, '13.743_100.661': 24, '13.814_100.506': 22, '13.673_100.486': 12, '13.814_100.423': 12, '13.673_100.651': 4}
+by hour: {7: 17, 8: 2, 12: 358, 13: 58, 14: 22, 15: 12}
+
+=== 4. Models A & B (vpf_union ~ rain_mm)
+A: cam+date+hour FE: beta_rain = -0.00099 per mm | cluster SE(cellxhour) = 0.00054 | t = -1.84 | n = 26478
+B: cam+date-hour FE: beta_rain = -0.00059 per mm | cluster SE(cellxhour) = 0.00088 | t = -0.67 | n = 26478
+per-cell slopes (camera FE within cell): {'13.673_100.486': np.float64(0.00502), '13.673_100.569': np.float64(-0.00274), '13.743_100.496': np.float64(0.00229), '13.743_100.579': np.float64(0.00053), '13.814_100.423': np.float64(0.00038), '13.814_100.506': np.float64(-0.00084), '13.814_100.588': np.float64(0.00117)}
+signs: 5 pos / 2 neg | mean +0.00083 | sd 0.00244
