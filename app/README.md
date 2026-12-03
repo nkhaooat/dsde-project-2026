@@ -9,6 +9,9 @@ cd ~/Project/dsde-project-2026
 Three pages, all reading `data/fact_yolo11m.parquet` (26,832 rows) + pre-exported CSVs.
 No diagnostics are recomputed at runtime; `scripts/rain_diagnostics_v2.py` writes
 `data/dash_rain_models.csv`, `dash_missingness.csv`, `dash_missingness_by_date.csv`.
+External-context CSVs (`dash_longdo_*.csv`, `dash_calendar_week.csv`,
+`dash_traffy_daily.csv`, `dash_external_stats.json`) are verified exports from
+`~/clawd/dsde-gap-hunt/` (codex gap-hunt run 2026-12-03 — see RESULTS-SUMMARY.md there).
 
 1. **Traffic Explorer** — 100-camera map (Plotly Scattermap/CARTO light basemap),
    coloured+size-scaled by occupancy/congestion/count, archetype filter, date + hour

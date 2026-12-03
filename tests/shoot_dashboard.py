@@ -17,19 +17,19 @@ with sync_playwright() as p:
     print("p1 ok", pg.title())
 
     # page 2
-    pg.get_by_text("Pattern Discovery", exact=True).click()
+    pg.get_by_test_id("stRadioGroup").get_by_text("Pattern Discovery", exact=True).click()
     pg.wait_for_timeout(7000)
     pg.screenshot(path=f"{OUT}/p2_patterns.png", full_page=True)
     print("p2 ok")
 
     # page 3
-    pg.get_by_text("Data Quality & Rainfall", exact=True).click()
+    pg.get_by_test_id("stRadioGroup").get_by_text("Data Quality & Rainfall", exact=True).click()
     pg.wait_for_timeout(7000)
     pg.screenshot(path=f"{OUT}/p3_quality.png", full_page=True)
     print("p3 ok")
 
     # back to page 1 and open a camera frame
-    pg.get_by_text("Traffic Explorer", exact=True).click()
+    pg.get_by_test_id("stRadioGroup").get_by_text("Traffic Explorer", exact=True).click()
     pg.wait_for_timeout(6000)
     pg.screenshot(path=f"{OUT}/p1b_explorer_detail.png", full_page=True)
     b.close()
