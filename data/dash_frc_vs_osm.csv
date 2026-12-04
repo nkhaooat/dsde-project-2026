@@ -1,0 +1,8 @@
+OSM road_class,FRC0,FRC2,FRC3,FRC4
+primary,1,27,11,5
+residential,0,1,0,1
+secondary,0,8,9,23
+service,0,0,0,2
+tertiary,0,1,1,6
+trunk,0,2,0,0
+unclassified,0,0,2,0

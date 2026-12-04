@@ -375,6 +375,22 @@ else:
         st.caption(f"Top 8 cameras by 2-wheel share. Per-camera range 0%–"
                    f"{fu['mix_per_camera_max']*100:.0f}%.")
 
+    st.markdown("#### Road hierarchy cross-check (TomTom FRC vs our OSM class)")
+    rc1, rc2 = st.columns([1, 1.1])
+    with rc1:
+        st.dataframe(load_dash_csv("dash_frc_vs_osm.csv"),
+                     width="stretch", hide_index=True, height=200)
+    with rc2:
+        st.metric("Spearman correlation, two hierarchies", "0.526",
+                  help="n=96 cameras. TomTom FRC is a commercial road hierarchy; our "
+                       "road_class comes from OSM ways.")
+        st.caption("Moderate agreement, not validation. The archetype story uses "
+                   "'commuter corridor vs arterial' language that assumes a road "
+                   "hierarchy, so this is the honest strength of that assumption. "
+                   "TomTom's free developer key is Traffic API (real-time) only — every "
+                   "historical Traffic Stats endpoint returns 403, so Aug 2026 speeds "
+                   "remain unavailable. Full test: REPORT_tomtom_key.md")
+
     st.markdown("### Flood & citizen-report context (external)")
     t1, t2 = st.columns([1.4, 1])
     with t1:
