@@ -84,6 +84,23 @@ def load_external_stats() -> dict:
         return json.load(fh)
 
 
+@st.cache_data(show_spinner=False)
+def load_detector_eval() -> dict:
+    """Headline detector-eval numbers, merged from the two scored JSONs."""
+    import json
+    with open(os.path.join(DATA, "detector_eval_summary.json")) as fh:
+        s = json.load(fh)
+    with open(os.path.join(DATA, "detector_eval_wetcheck.json")) as fh:
+        w = json.load(fh)
+    import pandas as pd
+    key = pd.read_csv(os.path.join(DATA, "eval_key.csv"))
+    out = dict(s)
+    out["truck_surplus"] = w["truck_surplus"]
+    out["truck_boxes_total"] = int(key.m_truck.sum())
+    out["wet_labeler_says_dry"] = w["wet_labeler_says_dry_total"]
+    return out
+
+
 def frame_caption(f: pd.Series) -> str:
     return (f"{f.ts:%a %d %b %H:%M} · {f.n_total} veh "
             f"(car {f.n_car}/bus {f.n_bus}/truck {f.n_truck}/mc {f.n_motorcycle}) · "
