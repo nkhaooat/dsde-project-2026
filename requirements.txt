@@ -8,3 +8,8 @@ astral>=3.2
 # inference stage only (needs a CUDA GPU); install separately if you only want the dashboard
 # ultralytics>=8.3
 # torch>=2.4
+
+scikit-learn
+shapely
+geopandas
+pillow
