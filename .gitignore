@@ -12,3 +12,7 @@ data/eval_package.zip
 runs/
 external/popnix/
 external/traffy_flood_*.jsonl
+
+# large reproducible inputs (regenerate with scripts/fetch_poi.py + external/osm/q_highways.ql)
+external/osm/bangkok_highways.json
+external/osm/bangkok_poi.json
