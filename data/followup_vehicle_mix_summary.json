@@ -1,0 +1,11 @@
+{
+ "motorcycle_precision_from_labels": 1.0,
+ "motorcycle_recall_from_labels": 0.3375,
+ "note": "motorcycle precision 1.00 => the 2-class split (2-wheel vs 4+-wheel) is the only vehicle-mix statistic the detector supports; car/bus/truck are interchangeable 4+-wheel labels.",
+ "citywide_share_2wheel_as_detected": 0.0997,
+ "citywide_share_2wheel_recall_corrected": 0.2471,
+ "per_camera_share_2wheel_min": 0.0,
+ "per_camera_share_2wheel_median": 0.0565,
+ "per_camera_share_2wheel_max": 0.4737,
+ "cameras": 100
+}

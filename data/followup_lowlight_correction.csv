@@ -1,0 +1,5 @@
+group,frames,zero_det_rate,mean_conf,mean_n_total
+day(clock),19477.0,0.0832,0.5566,7.2529
+night(clock),7355.0,0.199,0.5356,4.6045
+day(sun),22794.0,0.0927,0.5558,7.023
+night(sun),4038.0,0.2407,0.5215,3.7266

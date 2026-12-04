@@ -1,0 +1,15 @@
+{
+ "cells": 9,
+ "cameras": 100,
+ "dist_km_median": 3.342,
+ "dist_km_max": 5.466,
+ "dist_km_p90": 4.75,
+ "cameras_over_2km_from_cell": 79,
+ "cameras_over_3km_from_cell": 60,
+ "max_cameras_in_one_cell": 39,
+ "cell_with_most_cameras": "13.743_100.496",
+ "rain_ge1_exposure": {
+  "cameras_with_any": 100,
+  "frames_total": 5068
+ }
+}

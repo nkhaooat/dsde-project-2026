@@ -1,0 +1,15 @@
+{
+ "frames_total": 26832,
+ "clock_rule_night_frames": 7355,
+ "sun_rule_night_frames": 4038,
+ "clock_says_night_but_sun_is_up": 3317,
+ "clock_says_day_but_dark": 0,
+ "zero_det_rate_day_clock": 0.08317502695486985,
+ "zero_det_rate_night_clock": 0.1990482664853841,
+ "zero_det_rate_day_sun": 0.09265596209528823,
+ "zero_det_rate_night_sun": 0.24071322436849926,
+ "mean_conf_day_sun": 0.5558406624787953,
+ "mean_conf_night_sun": 0.5215290266556734,
+ "eval_lowlight_frames": 25,
+ "eval_lowlight_actually_lit": 13
+}

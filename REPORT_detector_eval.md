@@ -65,14 +65,21 @@ checked from road"). Broken down:
 Every wet-stratum frame does have rain_mm > 0 in the fact table (25/25), and every
 dry-stratum frame has rain_mm = 0 (25/25) — so the join is correct. The disagreement is
 purely about **what 0.1–4 mm/h of gridded rainfall looks like on a 352×288 CCTV frame**.
-Even at 4.3 mm/h (eval_079) and 3.8 mm/h (eval_090) the labeler and my own independent
-vision read describe the asphalt as dry with no puddles, no spray, no reflections.
+
+**UPDATE 2026-12-04 — the cause is not resolution, it is geography.** Blocking the
+threshold at ≥1 mm/h did not fix it: frames reporting **13.9 mm/h** (heavy rain) show
+matte dry asphalt, and a same-camera one-hour comparison (camera 1188, 27 Aug 11:00
+rain 0.0 vs 12:00 rain 13.9) is visually indistinguishable. The median camera sits
+**3.34 km** from its weather grid-cell centre (p90 4.75 km, max 5.47 km; 79/100 cameras
+>2 km away), and a tropical convective cell is 1–3 km across — so the camera is often in
+a different rain shaft from the one being measured. Full analysis:
+`REPORT_eval_followups.md` §F4. The originally stated "low resolution" explanation was
+wrong and is retracted.
 
 Consequence: **the wet-vs-dry detector comparison this eval was designed for cannot be
-run.** Two frames labelled "wet" and "dry" are visually the same scene type, so any
-P/R difference between them measures noise. The rain-sensitivity-of-detector question
-in PLAN §2 stays unanswered — and this is *consistent with* the already-closed finding
-that rain shows no aggregate occupancy effect.
+run.** Not because the frames are too small to see rain, but because we cannot identify
+frames for which it was measurably raining at the camera. The rain-sensitivity-of-detector
+question in PLAN §2 stays unanswered.
 
 ## Finding 3 — The lowlight stratum is defined by clock time, not light
 
@@ -84,6 +91,13 @@ and 6 at hour 18 — **13 of 25 sit in the ambiguous sunrise/sunset band**, and 
 are in genuinely dark hours (19:00–20:00). So the "night degradation" numbers in the
 pipeline story are partly a clock-time artifact, and a re-stratification by actual sun
 times would move 13 frames out of the "night" group.
+
+**RESOLVED 2026-12-04** — re-cut with real civil twilight (sunrise 06:06, sunset 18:30;
+`fact_lowlight_sun.parquet`). 3,317 frames (12.4%) were labelled "night" while the sun
+was up. Under true darkness the degradation is **worse**, not better: zero-detection
+9.3% → 24.1% (was 8.3% → 19.9%), mean confidence 0.556 → 0.522, mean vehicles/frame
+7.02 → 3.73. The night-degradation claim survives and was previously understated.
+Details: `REPORT_eval_followups.md` §F1.
 
 ## What this does and does not invalidate
 
