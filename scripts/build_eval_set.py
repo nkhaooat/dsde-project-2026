@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the 100-frame hand-label eval set (PLAN.md §3).
+"""Build the 100-frame hand-label eval set (docs/PLAN.md §3).
 
 Stratified 25 x {dry-daylight, wet-daylight, low-light, high-density} from the
 fact table. Writes a deterministic CSV plus a contact-sheet-ready manifest.

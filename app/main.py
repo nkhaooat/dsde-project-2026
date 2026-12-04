@@ -314,7 +314,7 @@ else:
     st.markdown("### Detector validation — 100-frame blind check")
     st.caption("Presence/absence labels per class (true/false), not counts — this scores "
                "per-image detection, not count error. n=25 per stratum. "
-               "Full report: REPORT_detector_eval.md")
+               "Full report: docs/REPORT_detector_eval.md")
     cA, cB = st.columns([1.35, 1])
     with cA:
         st.image(os.path.join(DATA, "detector_eval_precision_recall.png"),
@@ -389,7 +389,7 @@ else:
                    "hierarchy, so this is the honest strength of that assumption. "
                    "TomTom's free developer key is Traffic API (real-time) only — every "
                    "historical Traffic Stats endpoint returns 403, so Aug 2026 speeds "
-                   "remain unavailable. Full test: REPORT_tomtom_key.md")
+                   "remain unavailable. Full test: docs/REPORT_tomtom_key.md")
 
     st.markdown("### Flood & citizen-report context (external)")
     t1, t2 = st.columns([1.4, 1])

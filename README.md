@@ -8,12 +8,14 @@ Data Engineers (CEDT, Chulalongkorn), deadline 6 Dec 2026.
 
 | Path | What it is |
 |---|---|
-| `PLAN.md` | the frozen analysis plan (rev. 4+, headline = Pattern Discovery) |
-| `HANDOFF.md` | engineering handoff: pipeline defects found and fixed, findings |
-| `REPORT_impl_1..4.md` | the four reports delivered to the external reviewer |
-| `REPORT_detector_eval.md` | 100-frame blind detector evaluation |
-| `REPORT_eval_followups.md` | sun-time re-cut, 2-wheel mix, wet sample, **rain-geography finding** |
-| `REPORT_tomtom_key.md` | what TomTom's free key does and does not grant |
+| `docs/PLAN.md` | the frozen analysis plan (rev. 4+, headline = Pattern Discovery) |
+| `docs/HANDOFF.md` | engineering handoff: pipeline defects found and fixed, findings |
+| `docs/REPORT_impl_1..4.md` | the four reports delivered to the external reviewer |
+| `docs/Report_review*.md` | the reviewer's written responses to those reports |
+| `docs/Extend_Plan*.md` | earlier scope-extension proposals (superseded by PLAN.md) |
+| `docs/REPORT_detector_eval.md` | 100-frame blind detector evaluation |
+| `docs/REPORT_eval_followups.md` | sun-time re-cut, 2-wheel mix, wet sample, **rain-geography finding** |
+| `docs/REPORT_tomtom_key.md` | what TomTom's free key does and does not grant |
 | `app/` | Streamlit + Plotly dashboard, 3 pages |
 | `scripts/` | the whole pipeline: fetch → infer → enrich → analyse → score |
 | `data/` | fact tables and derived artefacts (**not** the raw image archive) |

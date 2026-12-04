@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enrich the YOLO fact table to PLAN.md §3 schema.
+"""Enrich the YOLO fact table to docs/PLAN.md §3 schema.
 
 Adds fields the detector run does not produce but the frozen contract requires:
   - weather_interval_end   (start + 1h, Asia/Bangkok)
@@ -47,7 +47,7 @@ def main():
     # low-light = before 07:00 or from 18:00 (see hourly zero-rate/confidence curve)
     d["is_lowlight"] = ((hour < 7) | (hour >= 18)).astype("Int64")
 
-    # congestion_score (PLAN.md §3): per-camera robust z on vpf_union.
+    # congestion_score (docs/PLAN.md §3): per-camera robust z on vpf_union.
     #   baseline = camera median + IQR over ALL of that camera's sampled frames.
     #   Cameras with IQR == 0 (a constant/dead view, e.g. 939) cannot be normalised;
     #   they get score 0.0 and congestion_defined=False so analysis can exclude them
