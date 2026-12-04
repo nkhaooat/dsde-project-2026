@@ -101,6 +101,24 @@ def load_detector_eval() -> dict:
     return out
 
 
+@st.cache_data(show_spinner=False)
+def load_followups() -> dict:
+    """Flattened headline numbers from the follow-up runs (F1 night, F2 vehicle mix)."""
+    import json
+    with open(os.path.join(DATA, "followup_lowlight_summary.json")) as fh:
+        low = json.load(fh)
+    with open(os.path.join(DATA, "followup_vehicle_mix_summary.json")) as fh:
+        mix = json.load(fh)
+    return {
+        "zero_det_rate_day_sun": low["zero_det_rate_day_sun"],
+        "zero_det_rate_night_sun": low["zero_det_rate_night_sun"],
+        "clock_says_night_but_sun_is_up": low["clock_says_night_but_sun_is_up"],
+        "mix_citywide_corrected": mix["citywide_share_2wheel_recall_corrected"],
+        "mix_citywide_observed": mix["citywide_share_2wheel_as_detected"],
+        "mix_per_camera_max": mix["per_camera_share_2wheel_max"],
+    }
+
+
 def frame_caption(f: pd.Series) -> str:
     return (f"{f.ts:%a %d %b %H:%M} · {f.n_total} veh "
             f"(car {f.n_car}/bus {f.n_bus}/truck {f.n_truck}/mc {f.n_motorcycle}) · "

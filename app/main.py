@@ -11,8 +11,8 @@ import streamlit as st
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _data import (CLUSTER_COLORS, CLUSTER_NAMES, CLUSTER_ORDER, DATA, ROOT,  # noqa: E402
                    frame_caption, load_calendar, load_cameras, load_dash_csv,
-                   load_detector_eval, load_external_stats, load_facts, load_hourly,
-                   load_profile, profile_z)
+                   load_detector_eval, load_external_stats, load_facts, load_followups,
+                   load_hourly, load_profile, profile_z)
 
 st.set_page_config(page_title="Bangkok Traffic Intelligence", page_icon="🚦",
                    layout="wide", initial_sidebar_state="expanded")
@@ -334,11 +334,46 @@ else:
         "phantom vehicles: 0 frames labelled empty got a detection, and all 44 truck-FP "
         "frames do contain cars — vans, pickups and sam-lors are labelled truck. Occupancy "
         "and congestion use every box regardless of class, so the headline results are "
-        "unaffected; vehicle-mix claims are not supported. (2) The 'wet' stratum was drawn "
-        "at rain_mm > 0, and 57% of wet rows are ≤0.5 mm/h — 19 of 25 'wet' frames look dry "
-        "on 352×288 pixels, so no wet-vs-dry detector effect is claimed.")
+        "unaffected; vehicle-mix claims beyond 2-wheel vs 4+-wheel are not supported. "
+        "(2) The rain exposure variable does not describe the street: the median camera is "
+        "3.34 km from its weather grid-cell centre (max 5.47 km, 79/100 >2 km), so frames "
+        "reporting 13.9 mm/h show dry asphalt. No wet-vs-dry detector effect is claimed — "
+        "the null must not be read as evidence of absence.")
     st.image(os.path.join(DATA, "detector_eval_truck_confusion.png"),
              width="stretch")
+
+    st.markdown("#### Follow-ups: corrected night split and a defensible vehicle mix")
+    fu = load_followups()
+    f1, f2 = st.columns([1.15, 1])
+    with f1:
+        lh = load_dash_csv("followup_lowlight_by_hour.csv")
+        fig = go.Figure()
+        fig.add_bar(x=lh.hour, y=100 * lh.pct_night_clock, name="clock rule (hour<7 or ≥18)",
+                    marker_color="#C0392B")
+        fig.add_bar(x=lh.hour, y=100 * lh.pct_dark_sun, name="true darkness (civil twilight)",
+                    marker_color="#2E86AB")
+        fig.update_layout(height=300, barmode="overlay", yaxis_title="% of frames called night",
+                          xaxis_title="hour of day", margin=dict(l=0, r=0, t=10, b=0),
+                          legend=dict(orientation="h", y=1.18))
+        st.plotly_chart(fig, width="stretch")
+        st.caption(f"3,317 frames (12.4%) were 'night' by clock while the sun was up. "
+                   f"Under true darkness, zero-detection rises "
+                   f"{fu['zero_det_rate_day_sun']*100:.1f}% → {fu['zero_det_rate_night_sun']*100:.1f}% "
+                   f"(the old clock split gave 8.3% → 19.9%) — night degradation was "
+                   f"understated, not overstated.")
+    with f2:
+        vm = load_dash_csv("followup_vehicle_mix.csv")
+        st.metric("Citywide 2-wheel share (recall-corrected)",
+                  f"{fu['mix_citywide_corrected']*100:.1f}%",
+                  help="Observed 10.0%; motorcycle recall is 0.34, precision 1.00.")
+        st.caption("2-wheel vs 4+-wheel is the only mix split the detector supports — "
+                   "car/bus/truck are interchangeable 4+-wheel labels (truck precision 0.24).")
+        st.dataframe(vm.assign(share_2wheel_pct=(100 * vm.share_2wheel).round(1))
+                       .nlargest(8, "share_2wheel_pct")[["camera_id", "share_2wheel_pct"]]
+                       .rename(columns={"camera_id": "camera", "share_2wheel_pct": "% 2-wheel"}),
+                     width="stretch", hide_index=True, height=180)
+        st.caption(f"Top 8 cameras by 2-wheel share. Per-camera range 0%–"
+                   f"{fu['mix_per_camera_max']*100:.0f}%.")
 
     st.markdown("### Flood & citizen-report context (external)")
     t1, t2 = st.columns([1.4, 1])
