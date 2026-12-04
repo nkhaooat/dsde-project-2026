@@ -112,6 +112,13 @@ frame) — worth one guardrail line given the Bangkok congestion story.
      show matte dry asphalt; same-camera 1-h wet/dry pair is visually identical. So the wet-vs-dry
      comparison is NOT answerable with this data, and the per-camera rain null must be described
      as "undetectable by design", never "no effect". Resolution was NOT the cause.
+7. TomTom key tested 2026-12-04 (`REPORT_tomtom_key.md`): it is a **Traffic API (real-time)** key —
+   flowSegmentData/incidentDetails/routing all 200, every `traffic/trafficstats/*` historical call
+   **403 Forbidden**. Traffic Stats is a separate MOVE-portal product with its own key, so Aug-2026
+   speeds are still unavailable. What the key DID give: current-state flow at 100/100 cameras
+   (median speed ratio 0.730, 28 cameras <0.6) and an independent road hierarchy, TomTom FRC vs our
+   OSM road_class = **spearman 0.526 (n=96)** — a limitation statement, not validation. The Dec
+   snapshot does not correlate with Aug congestion (−0.14), as expected across seasons.
 
 ## congestion_score — FROZEN (documented in PLAN.md §3)
 Per camera, over all of that camera's sampled frames:
