@@ -11,7 +11,8 @@ import streamlit as st
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _data import (CLUSTER_COLORS, CLUSTER_NAMES, CLUSTER_ORDER, DATA, ROOT,  # noqa: E402
                    frame_caption, load_calendar, load_cameras, load_dash_csv,
-                   load_external_stats, load_facts, load_hourly, load_profile, profile_z)
+                   load_detector_eval, load_external_stats, load_facts, load_hourly,
+                   load_profile, profile_z)
 
 st.set_page_config(page_title="Bangkok Traffic Intelligence", page_icon="🚦",
                    layout="wide", initial_sidebar_state="expanded")
@@ -310,11 +311,34 @@ else:
         st.caption("27 Aug: date-associated capture deficit (18.6% vs 1.5–2.2%). "
                    "Cause undetermined; 29 Aug was the wettest day but had normal capture.")
 
-    st.markdown("### Detector validation")
-    st.info("100-frame blind eval set distributed for hand-labeling "
-            "(data/eval_package.zip, model counts confined to eval_key.csv). "
-            "Per-class precision/recall and count error, wet vs dry, land here when "
-            "the labeled sheets come back.")
+    st.markdown("### Detector validation — 100-frame blind check")
+    st.caption("Presence/absence labels per class (true/false), not counts — this scores "
+               "per-image detection, not count error. n=25 per stratum. "
+               "Full report: REPORT_detector_eval.md")
+    cA, cB = st.columns([1.35, 1])
+    with cA:
+        st.image(os.path.join(DATA, "detector_eval_precision_recall.png"),
+                 width="stretch")
+    with cB:
+        dsum = load_detector_eval()
+        rows = [{"class": k, "precision": f"{v['precision']:.2f}",
+                 "recall": f"{v['recall']:.2f}"}
+                for k, v in dsum["per_class_all"].items()]
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+        st.metric("Truck boxes in frames with no truck",
+                  f"{dsum['truck_surplus']} / {dsum['truck_boxes_total']}")
+        st.metric("Wet-stratum frames the labeler called dry",
+                  f"{dsum['wet_labeler_says_dry']} / 25")
+    st.warning(
+        "**Two limits found by this check.** (1) False positives are class confusion, not "
+        "phantom vehicles: 0 frames labelled empty got a detection, and all 44 truck-FP "
+        "frames do contain cars — vans, pickups and sam-lors are labelled truck. Occupancy "
+        "and congestion use every box regardless of class, so the headline results are "
+        "unaffected; vehicle-mix claims are not supported. (2) The 'wet' stratum was drawn "
+        "at rain_mm > 0, and 57% of wet rows are ≤0.5 mm/h — 19 of 25 'wet' frames look dry "
+        "on 352×288 pixels, so no wet-vs-dry detector effect is claimed.")
+    st.image(os.path.join(DATA, "detector_eval_truck_confusion.png"),
+             width="stretch")
 
     st.markdown("### Flood & citizen-report context (external)")
     t1, t2 = st.columns([1.4, 1])

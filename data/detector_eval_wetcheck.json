@@ -1,0 +1,11 @@
+{
+ "visible_wet_n": 6,
+ "visible_wet_labeler_says_dry": 5,
+ "trace_rain_n": 11,
+ "trace_rain_labeler_says_dry": 8,
+ "truck_fp_frames": 44,
+ "truck_surplus": 99,
+ "truck_fp_frames_with_car_or_bus": 44,
+ "lowlight_mislabeled_by_clock": 7,
+ "wet_labeler_says_dry_total": 19
+}

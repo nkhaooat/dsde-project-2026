@@ -1,0 +1,42 @@
+eval_id,stratum,model_counts,unsure_notes
+eval_003,dry_daylight,car 8/bus 0/truck 5/mc 0,Unsure on the motorcycle
+eval_010,dry_daylight,car 0/bus 0/truck 0/mc 0,Not sure it's dry or not
+eval_020,dry_daylight,car 2/bus 1/truck 2/mc 0,truck a bit too small
+eval_021,dry_daylight,car 3/bus 1/truck 2/mc 0,"with Sam-Lor tri-cycle"" detected"""
+eval_025,dry_daylight,car 0/bus 0/truck 0/mc 0,Under the bridge is a market
+eval_029,high_density,car 20/bus 0/truck 0/mc 0,Also Wet
+eval_037,high_density,car 9/bus 1/truck 4/mc 0,Also Wet
+eval_038,high_density,car 12/bus 0/truck 2/mc 0,"with Sam-Lor tri-cycle"" detected"""
+eval_042,high_density,car 18/bus 7/truck 3/mc 1,"Victory Monument, of course they have lots of bus"
+eval_046,high_density,car 10/bus 1/truck 0/mc 1,"with Sam-Lor tri-cycle"" detected"""
+eval_050,high_density,car 9/bus 0/truck 3/mc 0,Also Wet
+eval_052,lowlight,car 2/bus 0/truck 0/mc 0,Also Wet
+eval_053,lowlight,car 8/bus 0/truck 0/mc 0,Also Wet
+eval_063,lowlight,car 0/bus 0/truck 0/mc 0,Not lowlight
+eval_064,lowlight,car 6/bus 0/truck 0/mc 4,Not lowlight
+eval_068,lowlight,car 5/bus 1/truck 1/mc 3,"Sam-Lor Detected, not at night but it's 18:25:17, still have sunlight"
+eval_070,lowlight,car 3/bus 0/truck 2/mc 0,"Sam-Lor Detected, not lowlight"
+eval_071,lowlight,car 13/bus 0/truck 0/mc 0,"Motorcycle on the pedestrian, not lowlight"
+eval_073,lowlight,car 3/bus 0/truck 1/mc 0,Also Wet
+eval_074,lowlight,car 0/bus 0/truck 0/mc 0,Not lowlight
+eval_075,lowlight,car 1/bus 0/truck 0/mc 0,"06:00 AM, sun rise already"
+eval_076,wet_daylight,car 1/bus 0/truck 0/mc 0,Not that wet
+eval_077,wet_daylight,car 0/bus 0/truck 0/mc 0,Not that wet
+eval_079,wet_daylight,car 7/bus 4/truck 2/mc 0,"Not Wet, checked from motorbike"
+eval_080,wet_daylight,car 0/bus 0/truck 5/mc 0,"Not Wet, checked from motorbike"
+eval_081,wet_daylight,car 1/bus 0/truck 3/mc 0,"Not Wet, checked from motorbike"
+eval_083,wet_daylight,car 3/bus 4/truck 0/mc 0,"Not Wet, checked from road"
+eval_084,wet_daylight,car 6/bus 1/truck 3/mc 0,"Not Wet, still have sunlight"
+eval_085,wet_daylight,car 1/bus 1/truck 0/mc 0,"Not Wet, still have sunlight, checked motorbike"
+eval_086,wet_daylight,car 12/bus 0/truck 1/mc 2,"Not Wet, still have sunlight, checked motorbike"
+eval_087,wet_daylight,car 3/bus 0/truck 0/mc 0,"Not Wet, still have sunlight, checked motorbike"
+eval_088,wet_daylight,car 0/bus 0/truck 0/mc 0,"Not Wet, still have sunlight, checked road"
+eval_089,wet_daylight,car 2/bus 0/truck 2/mc 0,"Not Wet (Not sure), still have sunlight"
+eval_090,wet_daylight,car 6/bus 0/truck 0/mc 1,"Not Wet, still have sunlight, checked road"
+eval_091,wet_daylight,car 6/bus 0/truck 6/mc 1,"Not Wet, still have sunlight, checked road"
+eval_093,wet_daylight,car 1/bus 0/truck 0/mc 4,"Not Wet, still have sunlight, checked bike"
+eval_094,wet_daylight,car 3/bus 0/truck 1/mc 0,"Clear Sky, No chance for rain"
+eval_095,wet_daylight,car 7/bus 0/truck 3/mc 0,Sam-Lor Detected
+eval_097,wet_daylight,car 9/bus 0/truck 4/mc 3,"Not Wet, checked from bike"
+eval_099,wet_daylight,car 9/bus 0/truck 1/mc 0,"Not Wet, checked from bike, road"
+eval_100,wet_daylight,car 0/bus 0/truck 0/mc 0,"Not Wet, checked from road"
