@@ -101,8 +101,17 @@ frame) — worth one guardrail line given the Bangkok congestion story.
    https://traffic.bangkok.go.th/re_intersection/intersection/2569/Aug2026.xlsx
 4. Scrapers: Overpass (road class/BTS), data.bangkok.go.th districts, bmatraffic.com live-cam (Playwright).
 5. Dashboard: Streamlit+Plotly, 3 pages — DONE, external data wired 2026-12-03, detector eval wired 2026-12-04.
-6. Optional follow-ups from the eval: redraw wet sample at >=1 mm/h; collapse vehicle mix to
-   2-wheel vs 4+-wheel; redraw lowlight by actual sun times (sunrise ~06:08, sunset ~18:24).
+6. Follow-ups DONE 2026-12-04 (`REPORT_eval_followups.md`):
+   - Lowlight re-cut on real sun times: night zero-detection 8.3%→19.9% becomes 9.3%→24.1%
+     (degradation was UNDERstated). 3,317 frames were "night" with the sun up.
+   - Vehicle mix collapsed to 2-wheel vs 4+-wheel: 24.7% citywide recall-corrected, 0-47% per camera.
+   - New wet sample at >=1mm/h ready: data/eval_labeling_sheet_wet2.csv (25 frames, 25 cameras,
+     3-4/day, 6 cells) with a `visibly_wet` column for the labeler.
+   - **BLOCKER FOUND: the rain variable is not street-level.** Median camera is 3.34 km from its
+     Open-Meteo grid-cell centre (p90 4.75, max 5.47, 79/100 >2 km). Frames reporting 13.9 mm/h
+     show matte dry asphalt; same-camera 1-h wet/dry pair is visually identical. So the wet-vs-dry
+     comparison is NOT answerable with this data, and the per-camera rain null must be described
+     as "undetectable by design", never "no effect". Resolution was NOT the cause.
 
 ## congestion_score — FROZEN (documented in PLAN.md §3)
 Per camera, over all of that camera's sampled frames:
