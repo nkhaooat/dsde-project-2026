@@ -87,14 +87,22 @@ Motorcycles visibly under-counted in dense right-edge clusters (vision A/B on th
 frame) — worth one guardrail line given the Bangkok congestion story.
 
 ## Next steps (all CPU)
-1. **Hand-label `data/eval_set.csv`** — 100 rows, 25 × each stratum (dry_daylight /
-   wet_daylight / lowlight / high_density), 25 distinct cameras per stratum, all files
-   present, truth columns `n_*_true` empty and waiting. Then P/R@IoU0.5 wet-vs-dry.
+1. ~~Hand-label `data/eval_set.csv`~~ **DONE 2026-12-04** — labels returned, scored in
+   `REPORT_detector_eval.md` + `data/detector_eval_confusion.csv`. Headline: car P=1.00/R=0.87,
+   truck P=0.24 (class confusion: vans/pickups/sam-lors labelled truck; 99/142 truck boxes sit
+   in frames with no truck), motorcycle R=0.34. Crucially car/motorcycle have ZERO false
+   positives and 0 empty-labelled frames got a detection, so occupancy/congestion is unaffected
+   (vpf_union takes all boxes regardless of class). Two stratum-spec bugs exposed: "wet" was
+   rain_mm>0 (57% of rows ≤0.5 mm/h; labeler called 19/25 wet frames dry) and is_lowlight is
+   clock-based (<7 or >=18) so 7/25 "lowlight" frames were in daylight. Do NOT claim
+   vehicle mix or a wet-vs-dry detector effect.
 2. ROI sensitivity check (vpf includes background; §3 asks for it on focus cams).
 3. BMA Aug2026 volumes, plausibility only:
    https://traffic.bangkok.go.th/re_intersection/intersection/2569/Aug2026.xlsx
 4. Scrapers: Overpass (road class/BTS), data.bangkok.go.th districts, bmatraffic.com live-cam (Playwright).
-5. Dashboard: Streamlit+Plotly, 4 pages per §7.
+5. Dashboard: Streamlit+Plotly, 3 pages — DONE, external data wired 2026-12-03, detector eval wired 2026-12-04.
+6. Optional follow-ups from the eval: redraw wet sample at >=1 mm/h; collapse vehicle mix to
+   2-wheel vs 4+-wheel; redraw lowlight by actual sun times (sunrise ~06:08, sunset ~18:24).
 
 ## congestion_score — FROZEN (documented in PLAN.md §3)
 Per camera, over all of that camera's sampled frames:

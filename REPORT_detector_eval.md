@@ -79,8 +79,11 @@ that rain shows no aggregate occupancy effect.
 `enrich_fact.py` line 48: `is_lowlight = (hour < 7) | (hour >= 18)`. In Bangkok in
 late August, 06:00 is already sunrise and 18:25 still has direct sunlight. The labeler
 flagged **7 of 25 lowlight frames** as "Not lowlight" / "sun rise already" /
-"still have sunlight". So the "night degradation" numbers in the pipeline story are
-partly a clock-time artifact for the 18:00–19:00 and 06:00–07:00 bands.
+"still have sunlight". The stratum's hour distribution explains it: 7 frames at hour 06
+and 6 at hour 18 — **13 of 25 sit in the ambiguous sunrise/sunset band**, and only 12
+are in genuinely dark hours (19:00–20:00). So the "night degradation" numbers in the
+pipeline story are partly a clock-time artifact, and a re-stratification by actual sun
+times would move 13 frames out of the "night" group.
 
 ## What this does and does not invalidate
 
