@@ -1,0 +1,16 @@
+{
+ "snapshot_utc": "2026-12-04T05:21:46Z",
+ "api_product": "Traffic API v4 (real-time) \u2014 NOT Traffic Stats (historical)",
+ "cameras_total": 100,
+ "cameras_with_flow": 100,
+ "errors": 0,
+ "speed_ratio_median": 0.7303,
+ "speed_ratio_p10": 0.4972,
+ "cameras_below_0_6_ratio": 28,
+ "frc_distribution": {
+  "FRC2": 39,
+  "FRC4": 37,
+  "FRC3": 23,
+  "FRC0": 1
+ }
+}
