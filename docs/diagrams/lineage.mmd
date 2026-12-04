@@ -1,0 +1,35 @@
+flowchart TB
+  RAW[/"data/raw/cctv_images (not committed)"/]
+  INFO[/"cctv_info.csv"/]
+  API["Open-Meteo archive API"] --> S0["fetch_camera_weather.py"] --> WJ[/"camera_weather.json"/]
+  RAW --> S1["scripts/ingest_sample.py"]
+  INFO --> S1
+  S1 --> QAJ[/"qa_report.json"/]
+  S1 --> MAN[/"manifest.csv: 26,832 frames"/]
+  MAN --> S2["scripts/infer.py (YOLO11m, GPU)"]
+  RAW --> S2
+  WJ --> S2
+  S2 --> SH[/"fact_yolo11m shards"/]
+  SH -- "concatenate" --> FACT[("data/fact_yolo11m.parquet")]
+  FACT <--> S3["scripts/enrich_fact.py<br/>rain lag, flags, congestion_score"]
+  WJ --> S3
+  FACT --> S4["scripts/cluster_cameras.py"]
+  INFO --> S4
+  S4 --> CL[/"camera_clusters.csv"/]
+  FACT --> S5["scripts/rain_diagnostics_v2.py"]
+  WJ --> S5
+  S5 --> RD[/"dash_rain_models.csv<br/>dash_missingness*.csv"/]
+  FACT --> S6["build_eval_set.py<br/>build_eval_package.py"]
+  S6 --> HUM(["Human labels: 100 frames"])
+  HUM --> S7["score_detector_eval.py"]
+  S7 --> EV[/"detector_eval_*"/]
+  FACT --> S8["followups_eval.py"]
+  S8 --> FU[/"followup_*"/]
+  PRE[/"Pre-exported files<br/>dash_longdo_*, dash_calendar_week,<br/>dash_external_stats, dash_frc_vs_osm,<br/>dash_traffy_daily, detector_eval_wetcheck"/]
+  FACT --> APP["app/main.py (Streamlit)"]
+  INFO --> APP
+  CL --> APP
+  RD --> APP
+  EV --> APP
+  FU --> APP
+  PRE --> APP
