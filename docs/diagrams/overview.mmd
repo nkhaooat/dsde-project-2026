@@ -1,0 +1,15 @@
+flowchart LR
+  CCTV["<b>BMA CCTV</b><br/>100 cameras<br/>61,319 images<br/>25-31 Aug 2026"]
+  WX["<b>Open-Meteo API</b><br/>hourly rain"]
+  EXT["<b>External sources</b><br/>Longdo, TomTom,<br/>Traffy Fondue, OSM"]
+  DE["<b>1. Data Engineering</b><br/>image QA and sampling<br/>26,832 frames<br/>fact table (Parquet)"]
+  DS["<b>2. Data Science</b><br/>YOLO11m + occupancy<br/>K-Means, 3 profiles<br/>detector eval, rain tests"]
+  BI["<b>3. BI Dashboard</b><br/>Streamlit + Plotly<br/>Traffic Explorer<br/>Pattern Discovery<br/>Data Quality and Rainfall"]
+  INS["<b>4. Insights</b><br/>peak around 17:00<br/>weekend 0.78x weekday<br/>16 / 37 / 47 cameras"]
+  CCTV --> DE
+  WX --> DE
+  DE <--> DS
+  DE --> BI
+  DS --> BI
+  EXT --> BI
+  BI --> INS
