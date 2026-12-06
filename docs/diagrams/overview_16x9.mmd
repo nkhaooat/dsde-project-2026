@@ -1,0 +1,22 @@
+%%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 26, "rankSpacing": 100, "curve": "basis", "padding": 14}, "themeVariables": {"fontSize": "21px", "fontFamily": "Helvetica, Arial, sans-serif"}} }%%
+flowchart LR
+  CCTV["<b>BMA CCTV</b><br/>100 cameras<br/>61,319 images"]
+  WX["<b>Open-Meteo</b><br/>hourly rain"]
+  EXT["<b>External</b><br/>Longdo · TomTom<br/>Traffy · OSM"]
+  DE["<b>1. Data Engineering</b><br/>QA + sampling<br/>26,832 frames<br/>fact table"]
+  DS["<b>2. Data Science</b><br/>YOLO11m occupancy<br/>K-Means 3 profiles<br/>eval · rain tests"]
+  BI["<b>3. BI Dashboard</b><br/>Streamlit + Plotly<br/>3 pages"]
+  INS["<b>4. Insights</b><br/>peak 17:00<br/>weekend 0.78x<br/>16 / 37 / 47 cams"]
+  CCTV --> DE
+  WX --> DE
+  DE <--> DS
+  DE --> BI
+  DS --> BI
+  EXT --> BI
+  BI --> INS
+  classDef src fill:#EEF3F7,stroke:#7A93A8,stroke-width:2px
+  classDef comp fill:#E8F3EA,stroke:#2E6B3E,stroke-width:3px
+  classDef out fill:#FDF1E3,stroke:#C4761A,stroke-width:3px
+  class CCTV,WX,EXT src
+  class DE,DS,BI comp
+  class INS out
